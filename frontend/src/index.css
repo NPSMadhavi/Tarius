@@ -1,0 +1,1858 @@
+:root {
+  --text: #6b6375;
+  --text-h: #08060d;
+  --bg: #fff;
+  --border: #e5e4e7;
+  --code-bg: #f4f3ec;
+  --accent: #aa3bff;
+  --accent-bg: rgba(170, 59, 255, 0.1);
+  --accent-border: rgba(170, 59, 255, 0.5);
+  --social-bg: rgba(244, 243, 236, 0.5);
+  --shadow:
+    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  font: 18px/145% var(--sans);
+  letter-spacing: 0.18px;
+  color-scheme: light dark;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #9ca3af;
+    --text-h: #f3f4f6;
+    --bg: #16171d;
+    --border: #2e303a;
+    --code-bg: #1f2028;
+    --accent: #c084fc;
+    --accent-bg: rgba(192, 132, 252, 0.15);
+    --accent-border: rgba(192, 132, 252, 0.5);
+    --social-bg: rgba(47, 48, 58, 0.5);
+    --shadow:
+      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+  }
+
+  #social .button-icon {
+    filter: invert(1) brightness(2);
+  }
+}
+
+body {
+  margin: 0;
+  background-color: #EEEEEE;
+  color: #0B0707;
+  min-height: 100vh;
+}
+
+#root {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+h1,
+h2 {
+  font-family: var(--heading);
+  font-weight: 500;
+  color: var(--text-h);
+}
+
+h1 {
+  font-size: 56px;
+  letter-spacing: -1.68px;
+  margin: 32px 0;
+  @media (max-width: 1024px) {
+    font-size: 36px;
+    margin: 20px 0;
+  }
+}
+h2 {
+  font-size: 24px;
+  line-height: 118%;
+  letter-spacing: -0.24px;
+  margin: 0 0 8px;
+  @media (max-width: 1024px) {
+    font-size: 20px;
+  }
+}
+p {
+  margin: 0;
+}
+
+code,
+.counter {
+  font-family: var(--mono);
+  display: inline-flex;
+  border-radius: 4px;
+  color: var(--text-h);
+}
+
+code {
+  font-size: 15px;
+  line-height: 135%;
+  padding: 4px 8px;
+  background: var(--code-bg);
+}
+
+.tarius-cta-btn,
+.tarius-hero-btn-primary,
+.tarius-hero-btn-secondary,
+.tarius-about-btn,
+.tarius-ap-cta-btn,
+.tarius-sp-cta-btn,
+.tarius-contact-submit {
+  transition: background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.tarius-cta-btn:hover,
+.tarius-hero-btn-primary:hover,
+.tarius-about-btn:hover,
+.tarius-ap-cta-btn:hover,
+.tarius-sp-cta-btn:hover,
+.tarius-contact-submit:hover {
+  box-shadow: 0 10px 26px rgba(239, 7, 21, 0.38) !important;
+}
+
+@media (min-width: 768px) {
+  /* 1. All Section & Page Headings: 56px Poppins, Inter, sans-serif */
+  .tarius-hero-title,
+  .tarius-services-title,
+  .tarius-products-title,
+  .tarius-contact-heading,
+  .tarius-ap-hero-title,
+  .tarius-sp-hero-title,
+  .tarius-pp-hero-title,
+  .tarius-cp-hero-title {
+    font-family: 'Poppins', 'Inter', sans-serif !important;
+    font-size: 56px !important;
+  }
+
+  /* 2. All Section & Page Descriptions: 18px Poppins, Inter, sans-serif */
+  .tarius-hero-subtitle,
+  .tarius-services-subtitle,
+  .tarius-products-subtitle,
+  .tarius-contact-subtext,
+  .tarius-ap-hero-sub,
+  .tarius-sp-hero-sub,
+  .tarius-pp-hero-sub,
+  .tarius-cp-hero-sub {
+    font-family: 'Poppins', 'Inter', sans-serif !important;
+    font-size: 18px !important;
+  }
+
+  /* 3. All Card Headings: 34px Poppins, Inter, sans-serif */
+  .tarius-service-title,
+  .tarius-sp-card-title,
+  .tarius-product-active-name {
+    font-family: 'Poppins', 'Inter', sans-serif !important;
+    font-size: 34px !important;
+  }
+
+  /* 4. All Card Descriptions: 16px Poppins, Inter, sans-serif */
+  .tarius-service-desc,
+  .tarius-sp-card-desc,
+  .tarius-product-active-desc {
+    font-family: 'Poppins', 'Inter', sans-serif !important;
+    font-size: 16px !important;
+  }
+}
+
+  /* 5. Footer Body & Links: 16px Poppins, Inter, sans-serif */
+  .tarius-footer-desc,
+  .tarius-footer-link,
+  .tarius-footer-sub-desc {
+    font-family: 'Poppins', 'Inter', sans-serif !important;
+    font-size: 16px !important;
+  }
+
+/* Contact Form Fields, Address/Contact Tabs, and Submit Button */
+.tarius-contact-label,
+.tarius-contact-input,
+.tarius-contact-textarea,
+.tarius-contact-select,
+.tarius-contact-dropzone,
+.tarius-contact-privacy,
+.tarius-contact-tab-title,
+.tarius-contact-tab-sub,
+.tarius-contact-tab-value {
+  font-size: 15px !important;
+}
+
+.tarius-contact-submit {
+  font-size: 17px !important;
+}
+
+@media (min-width: 768px) {
+  .tarius-ap-section-title,
+  .tarius-pp-detail-title {
+    font-family: 'Poppins', 'Inter', sans-serif !important;
+    font-size: 56px !important;
+  }
+
+  .tarius-ap-body {
+    font-family: 'Poppins', 'Inter', sans-serif !important;
+    font-size: 18px !important;
+  }
+
+  .tarius-ap-card-title {
+    font-family: 'Poppins', 'Inter', sans-serif !important;
+    font-size: 34px !important;
+  }
+
+  .tarius-ap-card-desc {
+    font-family: 'Poppins', 'Inter', sans-serif !important;
+    font-size: 16px !important;
+  }
+}
+
+@media (min-width: 768px) {
+  .tarius-sp-title,
+  .tarius-pp-title,
+  .tarius-cp-title {
+    font-family: 'Poppins', 'Inter', sans-serif !important;
+    font-size: 56px !important;
+  }
+
+  .tarius-sp-sub,
+  .tarius-pp-sub,
+  .tarius-cp-sub {
+    font-family: 'Poppins', 'Inter', sans-serif !important;
+    font-size: 18px !important;
+  }
+}
+
+@media (min-width: 768px) {
+  .tarius-ap-who-paras p,
+  .tarius-ap-what > .tarius-ap-wrap > div > p {
+    font-family: 'Poppins', 'Inter', sans-serif !important;
+    font-size: 18px !important;
+  }
+
+  .tarius-ap-what-card h3 {
+    font-family: 'Poppins', 'Inter', sans-serif !important;
+    font-size: 24px !important;
+  }
+
+  .tarius-ap-what-card p {
+    font-family: 'Poppins', 'Inter', sans-serif !important;
+    font-size: 16px !important;
+  }
+}
+
+@media (min-width: 768px) {
+  .tarius-ap-cta p,
+  .tarius-sp-cta p,
+  .tarius-pp-cta p,
+  .tarius-ap-cta-sub,
+  .tarius-sp-cta-sub,
+  .tarius-pp-cta-sub {
+    font-family: 'Poppins', 'Inter', sans-serif !important;
+    font-size: 18px !important;
+  }
+}
+
+/* Smooth hover transition for Google reCAPTCHA v3 badge */
+.grecaptcha-badge {
+  transition: right 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  will-change: right;
+}
+
+@media (min-width: 768px) {
+  .tarius-service-desc {
+    font-size: 18px !important;
+  }
+}
+
+/* Smooth animated underline on navbar links */
+.tarius-nav-link {
+  position: relative;
+  display: inline-block;
+}
+
+.tarius-nav-link::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 2px;
+  height: 2px;
+  background-color: #ef0715;
+  border-radius: 9999px;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tarius-nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* Breadcrumbs across all pages: larger text + underline on hover */
+.tarius-ap-breadcrumb,
+.tarius-sp-breadcrumb,
+.tarius-pp-breadcrumb,
+.tarius-cp-breadcrumb,
+.tarius-pd-breadcrumb {
+  font-size: 15px !important;
+}
+
+.tarius-ap-breadcrumb a:hover,
+.tarius-sp-breadcrumb a:hover,
+.tarius-pp-breadcrumb a:hover,
+.tarius-cp-breadcrumb a:hover,
+.tarius-pd-breadcrumb a:hover {
+  text-decoration: underline !important;
+}
+
+@media (min-width: 768px) {
+  .tarius-ap-eyebrow,
+  .tarius-sp-eyebrow,
+  .tarius-pp-eyebrow,
+  .tarius-cp-eyebrow {
+    font-size: 18px !important;
+  }
+}
+
+
+/* Global responsive safety across 125%-175% display scaling & tablets without altering 100% desktop */
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+img,
+video {
+  max-width: 100%;
+}
+
+@media (max-width: 1100px) {
+  .tarius-pp-related,
+  .tarius-pp-proc-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (max-width: 680px) {
+  .tarius-ap-what-grid,
+  .tarius-pp-related,
+  .tarius-pp-proc-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+:root {
+  --screen-height: 100dvh;
+}
+
+/* Account for the root zoom when reserving space below the fixed navigation. */
+@media (min-width: 821px) {
+  :root {
+    --section-gap: clamp(6px, 2.5vh, 24px);
+  }
+
+  .tarius-home .tarius-products-section,
+  .tarius-home .tarius-contact-section {
+    min-height: var(--screen-height);
+    padding-block: 90px var(--section-gap);
+    justify-content: center;
+  }
+
+  .tarius-home .tarius-products-header,
+  .tarius-home .tarius-products-eyebrow,
+  .tarius-home .tarius-products-title,
+  .tarius-home .tarius-product-active-info {
+    margin-bottom: var(--section-gap);
+  }
+
+  .tarius-home .tarius-products-subtitle,
+  .tarius-contact-section .tarius-contact-subtext {
+    font-size: var(--page-copy) !important;
+    line-height: 1.4;
+  }
+
+  .tarius-home .tarius-products-container {
+    justify-content: center;
+  }
+
+  .tarius-home .tarius-coverflow-stage {
+    flex: 1 0 180px;
+    max-height: 490px;
+    margin-bottom: var(--section-gap);
+    container-type: size;
+  }
+
+  .tarius-home .tarius-coverflow-card {
+    width: min(86cqh, 420px);
+    height: min(86cqh, 420px);
+  }
+
+  @media (min-resolution: 1.2dppx) and (max-resolution: 1.35dppx) {
+    .tarius-home .tarius-coverflow-stage {
+      max-height: 380px;
+    }
+    .tarius-home .tarius-coverflow-card {
+      width: min(86cqh, 300px);
+      height: min(86cqh, 300px);
+    }
+  }
+
+  @media (min-resolution: 1.4dppx) and (max-resolution: 1.65dppx) {
+    .tarius-home .tarius-coverflow-stage {
+      max-height: clamp(280px, 45vw, 490px);
+    }
+    .tarius-home .tarius-coverflow-card {
+      width: min(86cqh, clamp(220px, 41vw, 420px));
+      height: min(86cqh, clamp(220px, 41vw, 420px));
+    }
+  }
+
+  .tarius-contact-section .tarius-contact-container {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    gap: clamp(20px, 3vw, 56px);
+    line-height: 1.3;
+  }
+
+  .tarius-contact-section .tarius-contact-card {
+    min-height: 580px;
+  }
+
+  .tarius-contact-section .tarius-contact-textarea {
+    min-height: 0;
+  }
+
+  .tarius-contact-section .tarius-contact-heading {
+    font-size: clamp(34px, 3.3vw, 48px) !important;
+    margin-bottom: 6px;
+  }
+
+  .tarius-contact-section .tarius-contact-subtext {
+    margin-bottom: var(--section-gap);
+  }
+
+  .tarius-contact-section .tarius-contact-form {
+    gap: clamp(10px, var(--section-gap) + 2px, 18px);
+  }
+
+  .tarius-contact-section .tarius-contact-field {
+    min-width: 0;
+    gap: 4px;
+  }
+
+  .tarius-contact-section .tarius-contact-input,
+  .tarius-contact-section .tarius-contact-select {
+    min-width: 0;
+    height: clamp(38px, 5vh, 46px);
+    padding-block: 4px;
+  }
+
+  .tarius-contact-section .tarius-contact-dropzone {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: clamp(14px, var(--section-gap) + 4px, 28px) 12px;
+    overflow-wrap: anywhere;
+  }
+
+  .tarius-contact-section .tarius-contact-textarea {
+    height: clamp(70px, 10vh, 100px);
+    padding-block: 6px;
+  }
+
+  .tarius-contact-section .tarius-contact-submit {
+    height: clamp(44px, 6vh, 56px);
+  }
+}
+
+
+/* Keep page introductions and the first controls clear of the fixed header. */
+#catalog {
+  padding-block: 12px 24px;
+}
+
+.tarius-pp-root .tarius-pp-breadcrumb {
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+
+.tarius-home .tarius-product-active-info {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.tarius-home .tarius-product-active-name {
+  line-height: 1.15;
+}
+
+#cookies {
+  scroll-margin-top: 128px;
+}
+
+.tarius-ap-cta-box,
+.tarius-pp-cta-box,
+.tarius-sp-cta-box {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1), transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tarius-ap-cta-box.visible,
+.tarius-pp-cta-box.visible,
+.tarius-sp-cta-box.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.tarius-home,
+.tarius-home > section {
+  background-color: #f8f8f8;
+}
+
+@media (min-width: 821px) {
+  :root {
+    --page-title: clamp(40px, 4.4vw, 60px);
+    --page-copy: clamp(14px, 1.4vw, 18px);
+    --page-space: clamp(16px, 3.5vh, 56px);
+  }
+
+  .tarius-home .tarius-hero-content {
+    padding-top: clamp(108px, 13vh, 172px);
+  }
+
+  @media (min-resolution: 1.4dppx) and (max-resolution: 1.65dppx) {
+    .tarius-home .tarius-hero-content {
+      padding-top: 90px;
+    }
+  }
+
+  .tarius-home .tarius-products-title,
+  .tarius-home .tarius-hero-title,
+  .tarius-home .tarius-services-title,
+  .tarius-ap-root .tarius-ap-hero-title,
+  .tarius-ap-root .tarius-ap-section-title,
+  .tarius-sp-root .tarius-sp-title,
+  .tarius-pp-root .tarius-pp-title {
+    font-size: var(--page-title) !important;
+    line-height: 1.12;
+  }
+
+  .tarius-home .tarius-services-title,
+  .tarius-home .tarius-products-title {
+    font-size: 48px !important;
+  }
+
+  .tarius-home .tarius-hero-subtitle,
+  .tarius-home .tarius-services-subtitle,
+  .tarius-ap-root .tarius-ap-who-paras p,
+  .tarius-sp-root .tarius-sp-sub,
+  .tarius-pp-root .tarius-pp-sub,
+  .tarius-cp-root .tarius-cp-sub {
+    font-size: var(--page-copy) !important;
+    line-height: 1.4;
+  }
+
+  .tarius-home .tarius-about-section,
+  .tarius-home .tarius-services-section {
+    padding-block: 112px var(--page-space);
+  }
+
+  .tarius-home .tarius-about-statement {
+    font-size: clamp(24px, 2.6vw, 38px);
+    line-height: 1.35;
+  }
+
+  .tarius-home .tarius-services-header,
+  .tarius-home .tarius-services-eyebrow,
+  .tarius-home .tarius-services-title,
+  .tarius-home .tarius-service-image-wrap {
+    margin-bottom: var(--section-gap);
+  }
+
+  .tarius-home .tarius-services-grid {
+    gap: var(--page-space) 9%;
+  }
+
+  .tarius-home .tarius-service-card.staggered {
+    padding-top: clamp(60px, 8vh, 100px);
+  }
+
+  .tarius-home .tarius-service-image-wrap {
+    max-height: clamp(155px, 38vh, 330px);
+  }
+
+  @media (min-resolution: 1.4dppx) and (max-resolution: 1.65dppx) {
+    .tarius-home .tarius-service-image-wrap {
+      max-height: 320px;
+    }
+  }
+
+  .tarius-home .tarius-service-title,
+  .tarius-home .tarius-product-active-name,
+  .tarius-sp-root .tarius-sp-card-title {
+    font-size: clamp(19px, 2vw, 30px) !important;
+    line-height: 1.2;
+  }
+
+  .tarius-home .tarius-service-desc,
+  .tarius-sp-root .tarius-sp-card-desc {
+    font-size: clamp(14px, 1.1vw, 18px) !important;
+    line-height: 1.4;
+  }
+
+  #top > :is(.tarius-ap-hero, .tarius-sp-hero, .tarius-pp-hero, .tarius-cp-hero, .tarius-pp-detail) {
+    padding-block: 148px var(--page-space);
+  }
+
+  .tarius-ap-root #top > .tarius-ap-hero {
+    padding-top: 124px;
+    padding-bottom: clamp(64px, 8vh, 108px);
+  }
+
+  #top :is(.tarius-sp-title, .tarius-pp-title, .tarius-cp-title, .tarius-sp-sub, .tarius-pp-sub, .tarius-cp-sub) {
+    max-width: 1100px;
+    margin-top: var(--section-gap);
+  }
+
+  .tarius-sp-root #top .tarius-sp-title {
+    max-width: 1000px;
+  }
+
+  .tarius-sp-root #top > .tarius-sp-hero {
+    padding-bottom: clamp(56px, 6.5vh, 88px);
+  }
+
+  .tarius-sp-root #top .tarius-sp-sub {
+    max-width: 760px;
+  }
+
+  .tarius-pp-root #top > .tarius-pp-hero {
+    padding-bottom: clamp(56px, 6.5vh, 88px);
+  }
+
+  .tarius-pp-root #top .tarius-pp-title {
+    max-width: 720px;
+  }
+
+  .tarius-pp-root #top .tarius-pp-sub {
+    max-width: 760px;
+  }
+
+  .tarius-pp-root .tarius-pp-filter-bar {
+    margin-top: clamp(24px, 3.2vh, 48px);
+  }
+
+  .tarius-cp-root #top {
+    min-height: var(--screen-height);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .tarius-cp-root #top .tarius-cp-hero {
+    padding-bottom: clamp(48px, 6.5vh, 84px);
+  }
+
+  .tarius-cp-root #top .tarius-cp-title {
+    max-width: 1000px;
+    font-size: clamp(34px, 4.4vw, 60px) !important;
+    line-height: 1.12;
+  }
+
+  .tarius-cp-root #top .tarius-cp-sub {
+    max-width: 620px;
+    font-size: clamp(13px, 1.4vw, 16px) !important;
+    line-height: 1.55;
+  }
+
+  .tarius-cp-root .tarius-contact-right {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .tarius-cp-root .tarius-contact-form {
+    flex: 1;
+    justify-content: space-between;
+    gap: 22px;
+  }
+
+  .tarius-cp-root .tarius-contact-textarea {
+    flex: 1;
+    min-height: 260px;
+  }
+
+  .tarius-cp-root .tarius-contact-card {
+    min-height: 720px;
+  }
+
+  .tarius-cp-root .tarius-contact-dropzone {
+    padding-block: 22px;
+  }
+
+  .tarius-cp-root .tarius-contact-section .tarius-contact-dropzone {
+    padding: 36px 12px;
+  }
+
+  .tarius-cp-root .tarius-contact-section {
+    min-height: 92vh;
+    flex: 1;
+    justify-content: center;
+    padding-block: calc(var(--section-gap) + 24px) calc(var(--page-space) + 40px);
+  }
+
+  .tarius-ap-root .tarius-ap-bento {
+    margin-top: clamp(48px, 6.5vh, 84px);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(auto, clamp(135px, 26vh, 210px)));
+  }
+
+  .tarius-ap-root .tarius-ap-bento-tall {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    height: auto;
+  }
+
+  .tarius-ap-root .tarius-ap-bento-stat {
+    padding: clamp(12px, var(--section-gap), 24px);
+  }
+
+  .tarius-ap-root .tarius-ap-bento-num {
+    font-size: clamp(36px, 3.2vw, 64px);
+  }
+
+  .tarius-ap-root :is(.tarius-ap-who, .tarius-ap-what, .tarius-ap-promise) {
+    padding-block: clamp(96px, 11.5vh, 160px);
+  }
+
+  .tarius-sp-root .tarius-sp-grid-section {
+    padding-block: clamp(48px, 6.5vh, 84px) var(--page-space);
+  }
+
+  .tarius-pp-root .tarius-pp-processes {
+    padding-block: clamp(88px, 10.5vh, 150px);
+  }
+
+  .tarius-ap-root .tarius-ap-who-grid {
+    grid-template-columns: 1fr 1.15fr;
+    gap: var(--page-space);
+  }
+
+  .tarius-ap-root .tarius-ap-what-grid {
+    margin-top: var(--page-space);
+    grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+  }
+
+  .tarius-ap-root .tarius-ap-what-card {
+    padding: clamp(14px, var(--section-gap), 24px);
+  }
+
+  .tarius-sp-root .tarius-sp-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(450px, 100%), 1fr));
+  }
+
+  .tarius-pp-root .tarius-pp-filter-bar {
+    padding-bottom: var(--section-gap);
+    top: 108px;
+  }
+
+  .tarius-pp-root .tarius-pp-toolbar {
+    margin-block: 0 var(--section-gap);
+  }
+
+  .tarius-pp-root .tarius-pp-detail-grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: var(--page-space);
+    margin-top: var(--section-gap);
+    overflow-wrap: anywhere;
+  }
+
+  .tarius-pp-root .tarius-pp-detail-img-box {
+    width: 100%;
+    max-height: calc(var(--screen-height) - 300px);
+  }
+}
+
+@media (max-width: 820px) {
+  .tarius-home .tarius-hero-title {
+    font-size: clamp(24px, 7vw, 44px) !important;
+  }
+
+  .tarius-home .tarius-coverflow-card {
+    width: min(78vw, 320px);
+    height: min(78vw, 320px);
+  }
+
+  .tarius-home .tarius-coverflow-stage {
+    height: min(92vw, 380px);
+  }
+
+  .tarius-home .tarius-contact-section,
+  .tarius-cp-root .tarius-contact-section {
+    padding-block: 36px;
+  }
+
+  .tarius-cp-root .tarius-contact-container {
+    gap: 28px;
+  }
+
+  .tarius-pp-root .tarius-pp-filter-bar {
+    position: static;
+  }
+
+  .tarius-pp-root .tarius-pp-tab {
+    padding: 8px;
+    white-space: normal;
+  }
+
+  .tarius-ap-root .tarius-ap-promise {
+    padding-block: 36px;
+    overflow-wrap: anywhere;
+  }
+
+  .tarius-ap-root .tarius-ap-what-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .tarius-ap-root .tarius-ap-bento {
+    grid-template-columns: 1fr;
+  }
+
+  .tarius-ap-root .tarius-ap-bento-tall {
+    grid-column: auto;
+    height: 220px;
+  }
+
+  .tarius-ap-root .tarius-ap-bento-stat {
+    gap: 16px;
+  }
+}
+
+
+/* Keep dashboard controls reachable when the side rail would crowd the content. */
+.tarius-admin,
+.tarius-admin * {
+  font-family: 'Poppins', 'Inter', sans-serif !important;
+}
+
+.tarius-admin main {
+  font-size: 15px;
+}
+
+.tarius-admin main {
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+
+.tarius-admin main input {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+@container (max-width: 680px) {
+  .tarius-admin main > div {
+    --banner-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .tarius-admin {
+    flex-direction: column;
+  }
+
+  .tarius-admin > aside {
+    width: 100% !important;
+    padding: 10px 12px !important;
+    max-height: 32dvh;
+  }
+
+  .tarius-admin > aside > div:first-child > div {
+    display: none;
+  }
+
+  .tarius-admin > aside nav {
+    flex-direction: row !important;
+    flex-wrap: wrap;
+    margin-top: 0 !important;
+  }
+
+  .tarius-admin > aside nav button {
+    width: auto !important;
+    padding: 6px 8px !important;
+    gap: 5px;
+  }
+}
+
+
+@media (min-width: 821px) and (max-height: 780px) {
+  .tarius-home .tarius-contact-section {
+    min-height: 0;
+    padding: 96px clamp(24px, 3.2vw, 48px) 48px;
+  }
+
+  .tarius-home .tarius-contact-section .tarius-contact-container {
+    gap: clamp(28px, 3.5vw, 48px);
+  }
+
+  .tarius-home .tarius-contact-section .tarius-contact-card {
+    min-height: 520px;
+  }
+
+  .tarius-home .tarius-contact-section .tarius-contact-heading {
+    line-height: 1.15;
+    margin-bottom: 6px;
+  }
+
+  .tarius-home .tarius-contact-section .tarius-contact-subtext {
+    margin-bottom: 14px;
+  }
+
+  .tarius-home .tarius-contact-section .tarius-contact-form {
+    gap: 12px;
+  }
+
+  .tarius-home .tarius-contact-section .tarius-contact-input,
+  .tarius-home .tarius-contact-section .tarius-contact-select {
+    height: 40px;
+  }
+
+  .tarius-home .tarius-contact-section .tarius-contact-dropzone {
+    padding: 14px 16px;
+  }
+
+  .tarius-home .tarius-contact-section .tarius-contact-textarea {
+    height: 88px;
+    min-height: 88px;
+  }
+
+  .tarius-home .tarius-contact-section .tarius-contact-submit {
+    height: 44px;
+  }
+}
+
+@media (min-width: 821px) and (max-height: 620px) {
+  .tarius-home .tarius-contact-section {
+    padding: 92px clamp(20px, 3vw, 40px) 40px;
+  }
+
+  .tarius-home .tarius-contact-section .tarius-contact-container {
+    gap: clamp(24px, 3vw, 40px);
+  }
+
+  .tarius-home .tarius-contact-section .tarius-contact-card {
+    min-height: 460px;
+  }
+
+  .tarius-home .tarius-contact-section .tarius-contact-subtext {
+    margin-bottom: 10px;
+  }
+
+  .tarius-home .tarius-contact-section .tarius-contact-form {
+    gap: 10px;
+  }
+
+  .tarius-home .tarius-contact-section .tarius-contact-input,
+  .tarius-home .tarius-contact-section .tarius-contact-select {
+    height: 38px;
+  }
+
+  .tarius-home .tarius-contact-section .tarius-contact-dropzone {
+    padding: 12px 14px;
+  }
+
+  .tarius-home .tarius-contact-section .tarius-contact-textarea {
+    height: 76px;
+    min-height: 76px;
+  }
+
+  .tarius-home .tarius-contact-section .tarius-contact-submit {
+    height: 42px;
+  }
+}
+
+@media (min-width: 821px) {
+  .tarius-pp-root .tarius-pp-processes h2 {
+    font-size: var(--page-title) !important;
+    line-height: 1.12;
+  }
+
+  .tarius-ap-root .tarius-ap-who-paras p,
+  .tarius-ap-root .tarius-ap-what > .tarius-ap-wrap > div > p,
+  .tarius-pp-root .tarius-pp-processes > .tarius-pp-wrap > div > p {
+    font-size: var(--page-copy) !important;
+    line-height: 1.55;
+  }
+
+  .tarius-ap-root .tarius-ap-what-card h3,
+  .tarius-ap-root .tarius-ap-promise h3,
+  .tarius-pp-root .tarius-pp-proc-card h3 {
+    font-size: clamp(19px, var(--screen-height) * 0.028, 26px) !important;
+    line-height: 1.25;
+  }
+
+  .tarius-ap-root .tarius-ap-what-card p,
+  .tarius-ap-root .tarius-ap-promise p,
+  .tarius-pp-root .tarius-pp-proc-card li {
+    font-size: clamp(14px, var(--screen-height) * 0.018, 16px) !important;
+    line-height: 1.45;
+  }
+}
+
+.tarius-pp-root .tarius-pp-processes-title {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin-inline: auto;
+  text-align: center;
+  white-space: normal;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+a,
+span,
+button,
+input,
+textarea,
+select,
+label,
+li {
+  font-family: 'Poppins', 'Inter', sans-serif !important;
+}
+
+/* Typography matching - Only selected four sections */
+
+@media (min-width: 821px) {
+
+  /* Main headings */
+  .tarius-ap-root .tarius-ap-who .tarius-ap-section-title,
+  .tarius-ap-root .tarius-ap-what .tarius-ap-section-title,
+  .tarius-ap-root .tarius-ap-promise .tarius-ap-section-title,
+  .tarius-pp-root .tarius-pp-processes .tarius-pp-processes-title {
+    font-size: 48px !important;
+  }
+
+  /* Section labels */
+  .tarius-ap-root .tarius-ap-who .tarius-ap-eyebrow,
+  .tarius-ap-root .tarius-ap-what .tarius-ap-eyebrow,
+  .tarius-ap-root .tarius-ap-promise .tarius-ap-eyebrow,
+  .tarius-pp-root .tarius-pp-processes .tarius-pp-eyebrow {
+    font-size: 18px !important;
+  }
+
+  /* Section descriptions */
+  .tarius-ap-root .tarius-ap-who-paras p,
+  .tarius-ap-root .tarius-ap-what-header p,
+  .tarius-pp-root .tarius-pp-processes-header p {
+    font-size: var(--page-copy) !important;
+  }
+
+  /* Card headings */
+  .tarius-ap-root .tarius-ap-what-card h3,
+  .tarius-ap-root .tarius-ap-promise h3,
+  .tarius-pp-root .tarius-pp-proc-card h3 {
+    font-size: clamp(19px, 2vw, 30px) !important;
+  }
+
+  /* Card descriptions */
+  .tarius-ap-root .tarius-ap-what-card p,
+  .tarius-ap-root .tarius-ap-promise p,
+  .tarius-pp-root .tarius-pp-proc-card li {
+    font-size: clamp(14px, 1.1vw, 18px) !important;
+  }
+}
+
+/* Our Promise section — 150% scale adjustment only */
+@media (min-width: 821px)
+  and (min-resolution: 1.45dppx)
+  and (max-resolution: 1.55dppx) {
+
+  .tarius-ap-root .tarius-ap-promise-image {
+    width: 85%;
+    justify-self: end;
+  }
+
+  .tarius-ap-root .tarius-ap-promise-progress {
+    margin-top: 16px !important;
+  }
+
+}
+
+/* Products sticky categories bar - 125% and 150% */
+@media (min-width: 821px) and (min-resolution: 1.2dppx) and (max-resolution: 1.65dppx) {
+
+  .tarius-pp-root #catalog .tarius-pp-filter-bar {
+    top: 96px !important;
+  }
+
+}
+/* Available Processes - 125% and 150% responsive layout */
+
+@media (min-width: 821px)
+  and (min-resolution: 1.2dppx)
+  and (max-resolution: 1.35dppx),
+
+  (min-width: 821px)
+  and (min-resolution: 1.45dppx)
+  and (max-resolution: 1.55dppx) {
+
+  .tarius-pp-root .tarius-pp-processes {
+    margin-top: 48px;
+    padding-block: 48px;
+  }
+
+  .tarius-pp-root .tarius-pp-processes > .tarius-pp-wrap {
+    width: 100%;
+    max-width: 1100px;
+    margin-inline: auto;
+    padding-inline: 24px;
+    box-sizing: border-box;
+  }
+
+  .tarius-pp-root .tarius-pp-processes-header {
+    margin-inline: auto;
+  }
+
+  .tarius-pp-root .tarius-pp-proc-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 16px;
+    margin-top: 28px;
+    align-items: stretch;
+  }
+
+  .tarius-pp-root .tarius-pp-proc-card {
+    min-width: 0;
+    padding: 18px;
+    box-sizing: border-box;
+    overflow-wrap: break-word;
+  }
+
+  .tarius-pp-root .tarius-pp-proc-card > div:first-child {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 6px !important;
+    padding-bottom: 10px !important;
+  }
+
+  .tarius-pp-root .tarius-pp-proc-card > div:nth-child(2) {
+    margin-top: 12px !important;
+  }
+
+  .tarius-pp-root .tarius-pp-proc-card ul {
+    margin-top: 6px !important;
+  }
+}
+
+
+/* Additional adjustment for 150% scale only */
+
+@media (min-width: 821px)
+  and (min-resolution: 1.45dppx)
+  and (max-resolution: 1.55dppx) {
+
+  .tarius-pp-root .tarius-pp-processes > .tarius-pp-wrap {
+    max-width: 960px;
+  }
+
+  .tarius-pp-root .tarius-pp-processes {
+    padding-block: 36px;
+  }
+
+  .tarius-pp-root .tarius-pp-proc-grid {
+    margin-top: 24px;
+    gap: 14px;
+  }
+
+  .tarius-pp-root .tarius-pp-proc-card {
+    padding: 14px;
+  }
+}
+
+/* Available Processes - Match products width at 125% scale */
+
+@media (min-width: 821px)
+  and (min-resolution: 1.2dppx)
+  and (max-resolution: 1.35dppx) {
+
+  .tarius-pp-root .tarius-pp-processes > .tarius-pp-wrap {
+    width: 100%;
+    max-width: 1256px;
+    margin-inline: auto;
+    padding-inline: 24px;
+    box-sizing: border-box;
+  }
+
+  .tarius-pp-root .tarius-pp-proc-grid {
+    width: 100%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+@media (max-width: 1120px) {
+  .tarius-enq-table {
+    min-width: 980px !important;
+  }
+
+  .tarius-enq-table th,
+  .tarius-enq-table td {
+    padding: 10px 12px !important;
+  }
+
+  .tarius-enq-table th:nth-child(1),
+  .tarius-enq-table td:nth-child(1) {
+    min-width: 130px;
+    white-space: nowrap;
+  }
+
+  .tarius-enq-table th:nth-child(3),
+  .tarius-enq-table td:nth-child(3) {
+    min-width: 210px;
+    white-space: nowrap;
+  }
+
+  .tarius-enq-table th:nth-child(4),
+  .tarius-enq-table td:nth-child(4) {
+    min-width: 150px;
+    white-space: nowrap;
+  }
+}
+/* Enquiries table - 150% display scale only */
+
+@media (min-resolution: 1.45dppx)
+  and (max-resolution: 1.55dppx) {
+
+  .tarius-enquiry-module {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .tarius-enq-table-scroll {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .tarius-enq-table {
+    width: 100% !important;
+    min-width: 1240px !important;
+    table-layout: auto !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+  }
+
+  .tarius-enq-table th,
+  .tarius-enq-table td {
+    padding: 12px 10px !important;
+    vertical-align: middle !important;
+    line-height: 1.5 !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+  }
+
+  /* Name */
+  .tarius-enq-table th:nth-child(1),
+  .tarius-enq-table td:nth-child(1) {
+    min-width: 140px !important;
+    white-space: nowrap !important;
+  }
+
+  /* Company Name */
+  .tarius-enq-table th:nth-child(2),
+  .tarius-enq-table td:nth-child(2) {
+    min-width: 130px !important;
+    white-space: normal;
+  }
+
+  /* Contact */
+  .tarius-enq-table th:nth-child(3),
+  .tarius-enq-table td:nth-child(3) {
+    min-width: 230px !important;
+    white-space: nowrap !important;
+  }
+
+  .tarius-enq-email,
+  .tarius-enq-phone {
+    white-space: nowrap !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+    line-height: 1.5 !important;
+  }
+
+  /* Date & Time */
+  .tarius-enq-table th:nth-child(4),
+  .tarius-enq-table td:nth-child(4) {
+    min-width: 180px !important;
+    white-space: nowrap !important;
+  }
+
+  /* Message */
+  .tarius-enq-table th:nth-child(5),
+  .tarius-enq-table td:nth-child(5) {
+    min-width: 150px !important;
+  }
+
+  /* Uploaded Files */
+  .tarius-enq-table th:nth-child(6),
+  .tarius-enq-table td:nth-child(6) {
+    min-width: 220px !important;
+  }
+
+  /* Action */
+  .tarius-enq-table th:nth-child(7),
+  .tarius-enq-table td:nth-child(7) {
+    min-width: 170px !important;
+    white-space: nowrap !important;
+  }
+}
+/* =========================================
+   PRODUCT DETAIL PAGE - RESPONSIVE SCALING
+   ========================================= */
+
+/* 125%, 150%, 175% and 200% scales */
+
+@media (min-resolution: 1.2dppx) {
+
+  /* Product detail header */
+
+  .tarius-pp-root #top > .tarius-pp-detail {
+    padding-top: 120px;
+    padding-bottom: 48px;
+  }
+
+  /* Consistent container widths */
+
+  .tarius-pp-root #top:has(> .tarius-pp-detail)
+  > section > .tarius-pp-wrap {
+    width: 100%;
+    max-width: 1256px;
+    padding-inline: 24px;
+    margin-inline: auto;
+    box-sizing: border-box;
+  }
+
+  /* Breadcrumb */
+
+  .tarius-pp-detail .tarius-pp-breadcrumb {
+    flex-wrap: wrap;
+    row-gap: 6px;
+    overflow-wrap: anywhere;
+  }
+
+  /* Product image and information */
+
+  .tarius-pp-root .tarius-pp-detail-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 28px;
+    margin-top: 20px;
+    align-items: start;
+  }
+
+  .tarius-pp-detail-grid > div {
+    min-width: 0;
+  }
+
+  .tarius-pp-root .tarius-pp-detail-img-box {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    max-height: none;
+    box-sizing: border-box;
+  }
+
+  .tarius-pp-detail-img-box img {
+    padding: 20px;
+    object-fit: contain;
+  }
+
+  /* Product heading - avoid excessive shrinking */
+
+  .tarius-pp-detail-grid h1 {
+    font-size: clamp(30px, 3.2vw, 46px) !important;
+    line-height: 1.2 !important;
+    overflow-wrap: anywhere;
+  }
+
+  /* Specifications, Features and Related Products */
+
+  .tarius-pp-root .tarius-pd-specifications,
+  .tarius-pp-root .tarius-pd-features,
+  .tarius-pp-root .tarius-pd-related-products {
+    padding-block: 48px !important;
+  }
+
+  /* Specifications table */
+
+  .tarius-pd-specifications table {
+    width: 100%;
+    min-width: 600px;
+  }
+
+  .tarius-pd-specifications th,
+  .tarius-pd-specifications td {
+    padding: 10px 12px !important;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+
+  /* Features and Related Products grid */
+
+  .tarius-pp-root .tarius-pd-features .tarius-pp-grid,
+  .tarius-pp-root .tarius-pd-related-products .tarius-pp-grid {
+    grid-template-columns:
+      repeat(auto-fit, minmax(min(100%, 260px), 1fr))
+      !important;
+    gap: 18px;
+  }
+
+  .tarius-pd-features .tarius-pp-grid > div {
+    min-width: 0;
+    padding: 20px !important;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+  }
+
+  /* Related Products cards */
+
+  .tarius-pd-related-products .tarius-pp-card {
+    min-width: 0;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+  }
+
+  .tarius-pd-related-products .tarius-pp-card-body {
+    padding: 20px;
+  }
+
+  .tarius-pd-related-products .tarius-pp-card-media img {
+    padding: 20px;
+    object-fit: contain;
+  }
+
+  /* CTA section - Product Detail page only */
+
+  .tarius-pp-root #top:has(> .tarius-pp-detail)
+  > .tarius-pp-cta-section {
+    padding-block: 40px 56px;
+  }
+
+  .tarius-pp-root #top:has(> .tarius-pp-detail)
+  .tarius-pp-cta-box {
+    padding: 64px 24px;
+  }
+}
+
+
+/* =========================================
+   150% AND HIGHER DISPLAY SCALES
+   ========================================= */
+
+@media (min-resolution: 1.45dppx) {
+
+  .tarius-pp-root #top:has(> .tarius-pp-detail)
+> section > .tarius-pp-wrap {
+  width: 88%;
+  max-width: 1256px;
+  padding-inline: 0;
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+  .tarius-pp-root .tarius-pp-detail-grid {
+    gap: 24px;
+  }
+
+  .tarius-pp-root .tarius-pd-specifications,
+  .tarius-pp-root .tarius-pd-features,
+  .tarius-pp-root .tarius-pd-related-products {
+    padding-block: 40px !important;
+  }
+
+  .tarius-pd-related-products .tarius-pp-card-body {
+    padding: 14px;
+  }
+
+  .tarius-pd-related-products .tarius-pp-card-media {
+    aspect-ratio: auto;
+    height: clamp(140px, 28vh, 200px);
+  }
+
+  .tarius-pd-related-products .tarius-pp-card-media img {
+    padding: 16px;
+  }
+}
+
+
+/* =========================================
+   SCALED TABLETS AND SMALLER VIEWPORTS
+   ========================================= */
+
+@media (min-resolution: 1.2dppx)
+  and (max-width: 900px) {
+
+  .tarius-pp-root .tarius-pp-detail-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .tarius-pp-root .tarius-pp-detail-img-box {
+    max-width: 600px;
+    margin-inline: auto;
+  }
+
+  .tarius-pp-root #top > .tarius-pp-detail {
+    padding-top: 112px;
+  }
+
+  .tarius-pp-root #top:has(> .tarius-pp-detail)
+  > section > .tarius-pp-wrap {
+    padding-inline: 20px;
+  }
+}
+
+
+/* =========================================
+   SCALED MOBILE SCREENS
+   ========================================= */
+
+@media (min-resolution: 1.2dppx)
+  and (max-width: 600px) {
+
+  .tarius-pp-root #top:has(> .tarius-pp-detail)
+  > section > .tarius-pp-wrap {
+    padding-inline: 16px;
+  }
+
+  .tarius-pp-root .tarius-pd-features .tarius-pp-grid,
+  .tarius-pp-root .tarius-pd-related-products .tarius-pp-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .tarius-pp-root .tarius-pd-specifications,
+  .tarius-pp-root .tarius-pd-features,
+  .tarius-pp-root .tarius-pd-related-products {
+    padding-block: 32px !important;
+  }
+
+  .tarius-pp-root #top:has(> .tarius-pp-detail)
+  .tarius-pp-cta-box {
+    padding: 40px 20px;
+  }
+
+  .tarius-pp-detail .tarius-pp-cta-btn {
+    max-width: 100%;
+    box-sizing: border-box;
+    justify-content: center;
+  }
+}
+
+/* Product Detail - 150% display scale */
+
+@media (min-resolution: 1.4dppx)
+  and (max-resolution: 1.65dppx)
+  and (min-width: 901px) {
+
+  .tarius-pp-root .tarius-pp-detail-grid {
+    grid-template-columns:
+      minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 28px;
+    align-items: start;
+  }
+
+  .tarius-pp-detail-grid > div {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Main product image */
+
+  .tarius-pp-root .tarius-pp-detail-img-box {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    height: auto;
+    max-height: none;
+    box-sizing: border-box;
+  }
+
+  .tarius-pp-detail-img-box img {
+    padding: 12px;
+    box-sizing: border-box;
+    object-fit: contain;
+  }
+
+  /* Thumbnail images */
+
+  .tarius-pd-thumbnails {
+    display: grid !important;
+    grid-template-columns:
+      repeat(auto-fit, minmax(70px, 1fr));
+    gap: 8px !important;
+    width: 100%;
+    overflow: visible !important;
+    box-sizing: border-box;
+  }
+
+  .tarius-pd-thumbnails > button {
+    width: 100% !important;
+    min-width: 0;
+    height: 65px !important;
+    box-sizing: border-box;
+  }
+
+  /* Right-side product information */
+
+  .tarius-pp-detail-grid > div:last-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .tarius-pp-detail-grid h1 {
+    overflow-wrap: break-word;
+    line-height: 1.2 !important;
+  }
+
+  .tarius-pp-detail-grid p {
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+}
+
+/* Products CTA buttons - Match navbar typography */
+
+.tarius-pp-root .tarius-pp-cta-btn {
+  font-family: 'Poppins', 'Inter', sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 170%;
+  letter-spacing: 0;
+}
+
+/* Smaller desktop viewports */
+
+@media (max-width: 1279px) {
+  .tarius-pp-root .tarius-pp-cta-btn {
+    font-size: clamp(12px, 1.1vw, 14px);
+  }
+}
+
+/* 125% display scale */
+
+@media (min-resolution: 1.2dppx)
+  and (max-resolution: 1.35dppx)
+  and (min-width: 600px) {
+
+  .tarius-pp-root .tarius-pp-cta-btn {
+    font-size: 18px;
+  }
+}
+
+/* 150% display scale */
+
+@media (min-resolution: 1.4dppx)
+  and (max-resolution: 1.65dppx)
+  and (min-width: 600px) {
+
+  .tarius-pp-root .tarius-pp-cta-btn {
+    font-size: 18px;
+  }
+}
+
+/* Match navbar on narrower desktop screens */
+
+@media (max-width: 1100px)
+  and (min-width: 821px) {
+
+  .tarius-pp-root .tarius-pp-cta-btn {
+    font-size: 11.5px;
+  }
+}
+
+/* Mobile and tablet readability */
+
+@media (max-width: 820px) {
+  .tarius-pp-root .tarius-pp-cta-btn {
+    font-size: 14px;
+    white-space: normal;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+/* ADMIN CONFIRMATION MODAL */
+
+.tarius-confirm-modal {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(420px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  box-sizing: border-box;
+  background: #ffffff;
+  color: #111827;
+  color-scheme: light;
+  padding: 26px;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.2);
+  font-family: 'Poppins', 'Inter', sans-serif;
+  animation: tariusConfirmEnter 0.25s ease both;
+}
+
+.tarius-confirm-modal::backdrop {
+  background: rgba(15, 23, 42, 0.48);
+  backdrop-filter: blur(3px);
+}
+
+.tarius-confirm-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.tarius-confirm-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #fef2f2;
+  color: #ef0715;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tarius-confirm-close {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: none;
+  background: transparent;
+  color: #6b7280;
+  font-size: 24px;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.tarius-confirm-close:hover {
+  background: #f3f4f6;
+}
+
+.tarius-confirm-modal h2 {
+  margin: 0 0 10px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: #111827;
+  font-family: inherit;
+}
+
+.tarius-confirm-modal p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: #6b7280;
+  overflow-wrap: anywhere;
+}
+
+.tarius-confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.tarius-confirm-actions button {
+  padding: 10px 18px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.tarius-confirm-cancel {
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  color: #374151;
+}
+
+.tarius-confirm-cancel:hover {
+  background: #f3f4f6;
+}
+
+.tarius-confirm-delete {
+  background: #ef0715;
+  border: 1px solid #ef0715;
+  color: #ffffff;
+}
+
+.tarius-confirm-delete:hover {
+  background: #d50613;
+}
+
+.tarius-confirm-modal button:focus-visible {
+  outline: 2px solid #6b7280;
+  outline-offset: 3px;
+}
+
+@keyframes tariusConfirmEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 480px) {
+  .tarius-confirm-modal {
+    padding: 20px;
+  }
+
+  .tarius-confirm-actions button {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tarius-confirm-modal {
+    animation: none;
+  }
+}
