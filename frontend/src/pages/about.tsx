@@ -526,6 +526,12 @@ export default function AboutPage() {
           gap: 14px;
         }
 
+        @media (min-width: 961px) and (max-width: 1400px) {
+          .tarius-ap-bento {
+            grid-template-rows: 190px 200px !important;
+          }
+        }
+
         .tarius-ap-bento > * {
           animation: tariusApSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
         }

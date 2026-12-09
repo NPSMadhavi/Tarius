@@ -14,6 +14,7 @@ export const Products: React.FC = () => {
   const [products, setProducts] = useState<ProductItem[]>([]);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const resumeTimerRef = useRef<number | null>(null);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [eyebrowVisible, setEyebrowVisible] = useState(false);
   const [contentVisible, setContentVisible] = useState(false);
@@ -58,13 +59,34 @@ export const Products: React.FC = () => {
     return () => window.clearInterval(timer);
   }, [products.length, isPaused]);
 
+  useEffect(() => {
+    return () => {
+      if (resumeTimerRef.current !== null) {
+        window.clearTimeout(resumeTimerRef.current);
+      }
+    };
+  }, []);
+
+  const pauseAutoScroll = () => {
+    setIsPaused(true);
+    if (resumeTimerRef.current !== null) {
+      window.clearTimeout(resumeTimerRef.current);
+    }
+    resumeTimerRef.current = window.setTimeout(() => {
+      setIsPaused(false);
+      resumeTimerRef.current = null;
+    }, 5000);
+  };
+
   const handlePrev = () => {
     if (products.length === 0) return;
+    pauseAutoScroll();
     setActiveIndex((prev) => (prev - 1 + products.length) % products.length);
   };
 
   const handleNext = () => {
     if (products.length === 0) return;
+    pauseAutoScroll();
     setActiveIndex((prev) => (prev + 1) % products.length);
   };
 

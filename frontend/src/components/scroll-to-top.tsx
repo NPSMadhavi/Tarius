@@ -4,20 +4,12 @@ const ScrollToTop: React.FC = () => {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const form = document.querySelector('.tarius-contact-form-col');
-    let formVisible = false;
     const onScroll = () => {
-      setVisible(window.scrollY > 300 && !formVisible);
+      setVisible(window.scrollY > 300);
     };
-    const observer = new IntersectionObserver(([entry]) => {
-      formVisible = entry.isIntersecting;
-      onScroll();
-    });
-    if (form) observer.observe(form);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
-      observer.disconnect();
       window.removeEventListener('scroll', onScroll);
     };
   }, []);

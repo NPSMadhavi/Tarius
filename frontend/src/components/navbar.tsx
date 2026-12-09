@@ -19,11 +19,22 @@ const defaultNavItems: NavItem[] = [
   { label: 'Contact', href: '/contact' },
 ];
 
+function getActiveTabFromPath(fallback: string) {
+  if (typeof window === 'undefined') return fallback;
+  const path = window.location.pathname.replace(/\/+$/, '');
+  if (path === '' || path === '/') return 'Home';
+  if (path === '/about') return 'About us';
+  if (path === '/services' || path.startsWith('/services/')) return 'Services';
+  if (path === '/products' || path.startsWith('/products/')) return 'Products';
+  if (path === '/contact') return 'Contact';
+  return fallback;
+}
+
 export const Navbar: React.FC<NavbarProps> = ({
   activeTab = 'Home',
   onTabChange,
 }) => {
-  const [currentActive, setCurrentActive] = useState<string>(activeTab);
+  const currentActive = getActiveTabFromPath(activeTab);
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const [isScrolled, setIsScrolled] = useState<boolean>(false);
 
@@ -45,7 +56,6 @@ export const Navbar: React.FC<NavbarProps> = ({
     e: React.MouseEvent<HTMLAnchorElement>,
     item: NavItem
   ) => {
-    setCurrentActive(item.label);
     if (onTabChange) {
       onTabChange(item.label);
     }

@@ -17,7 +17,7 @@
 
   font: 18px/145% var(--sans);
   letter-spacing: 0.18px;
-  color-scheme: light dark;
+  color-scheme: only light;
   color: var(--text);
   background: var(--bg);
   font-synthesis: none;
@@ -26,23 +26,22 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
+/* Light theme enforced across all devices */
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
+.grecaptcha-badge {
+  transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  will-change: right, transform;
+}
+
+@media (min-width: 1401px) and (max-width: 1649px) {
+  .tarius-contact-section .tarius-contact-container {
+    max-width: 90vw !important;
+  }
+}
+
+@media (min-width: 961px) and (max-width: 1400px) {
+  .tarius-contact-section .tarius-contact-container {
+    max-width: 97vw !important;
   }
 }
 
@@ -384,7 +383,7 @@ video {
 
   .tarius-home .tarius-products-subtitle,
   .tarius-contact-section .tarius-contact-subtext {
-    font-size: var(--page-copy) !important;
+    font-size: 17px !important;
     line-height: 1.4;
   }
 
@@ -393,34 +392,40 @@ video {
   }
 
   .tarius-home .tarius-coverflow-stage {
-    flex: 1 0 180px;
-    max-height: 490px;
+    height: 460px;
+    max-height: 460px;
     margin-bottom: var(--section-gap);
-    container-type: size;
   }
 
   .tarius-home .tarius-coverflow-card {
-    width: min(86cqh, 420px);
-    height: min(86cqh, 420px);
+    width: 420px;
+    height: 420px;
   }
 
   @media (min-resolution: 1.2dppx) and (max-resolution: 1.35dppx) {
+    .tarius-home .tarius-products-header {
+      margin-bottom: 16px;
+    }
     .tarius-home .tarius-coverflow-stage {
-      max-height: 380px;
+      height: 340px;
+      max-height: 340px;
+      margin-bottom: 12px;
     }
     .tarius-home .tarius-coverflow-card {
-      width: min(86cqh, 300px);
-      height: min(86cqh, 300px);
+      width: 320px;
+      height: 320px;
     }
   }
 
   @media (min-resolution: 1.4dppx) and (max-resolution: 1.65dppx) {
     .tarius-home .tarius-coverflow-stage {
-      max-height: clamp(280px, 45vw, 490px);
+      height: 320px;
+      max-height: 320px;
+      margin-bottom: 12px;
     }
     .tarius-home .tarius-coverflow-card {
-      width: min(86cqh, clamp(220px, 41vw, 420px));
-      height: min(86cqh, clamp(220px, 41vw, 420px));
+      width: 240px;
+      height: 240px;
     }
   }
 
@@ -439,7 +444,7 @@ video {
   }
 
   .tarius-contact-section .tarius-contact-heading {
-    font-size: clamp(34px, 3.3vw, 48px) !important;
+    font-size: 32px !important;
     margin-bottom: 6px;
   }
 
@@ -603,10 +608,13 @@ video {
     }
   }
 
-  .tarius-home .tarius-service-title,
   .tarius-home .tarius-product-active-name,
   .tarius-sp-root .tarius-sp-card-title {
     font-size: clamp(19px, 2vw, 30px) !important;
+    line-height: 1.2;
+  }
+  .tarius-home .tarius-service-title {
+    font-size: 24px !important;
     line-height: 1.2;
   }
 

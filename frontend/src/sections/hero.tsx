@@ -91,7 +91,10 @@ export const Hero: React.FC = () => {
   const heightCap = is150Scale
     ? viewport.height - startTop - 8
     : viewport.height - startTop - 20;
-  const startH = Math.max(1, Math.min(startW / 2.42, heightCap));
+  const startH = Math.max(
+    1,
+    viewport.width <= 768 ? heightCap : Math.min(startW / 2.42, heightCap)
+  );
   const startRadius = 24;
 
   const endPad = 16;
@@ -111,7 +114,7 @@ export const Hero: React.FC = () => {
 
   // Exit transition for progress >= 0.82
   const exitP = Math.max(0, (scrollProgress - 0.82) / 0.18);
-  const heroTranslateY = -exitP * 110;
+  const heroTranslateY = 0;
   const heroScale = 1 - exitP * 0.03;
 
   return (
@@ -133,7 +136,7 @@ export const Hero: React.FC = () => {
           flex-direction: column;
           justify-content: space-between;
           padding-top: 8px;
-          padding-bottom: 16px;
+          padding-bottom: 4px;
           box-sizing: border-box;
           transform-origin: center top;
           background: transparent;

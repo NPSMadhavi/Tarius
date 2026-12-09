@@ -681,7 +681,7 @@ export const Contact: React.FC<{ hideHeader?: boolean }> = ({ hideHeader = false
 
         .tarius-contact-heading {
           font-family: 'Poppins', 'Inter', sans-serif;
-          font-size: 48px;
+          font-size: 28px;
           font-weight: 500;
           line-height: 114%;
           color: #1a1a1a;
@@ -690,7 +690,7 @@ export const Contact: React.FC<{ hideHeader?: boolean }> = ({ hideHeader = false
         }
 
         .tarius-contact-subtext {
-          font-size: 22px;
+          font-size: 17px;
           font-weight: 400;
           line-height: 1.5;
           color: #4b5563;
@@ -932,7 +932,7 @@ export const Contact: React.FC<{ hideHeader?: boolean }> = ({ hideHeader = false
             grid-template-columns: 1fr;
           }
           .tarius-contact-heading {
-            font-size: 26px;
+            font-size: 22px;
           }
         }
       `}</style>
@@ -968,36 +968,7 @@ export const Contact: React.FC<{ hideHeader?: boolean }> = ({ hideHeader = false
                 />
 
                 {/* Top Info Card */}
-                <a
-                  href="https://www.google.com/maps/place/Tarius+Technology/@1.3580997,103.8335532,17z/data=!4m6!3m5!1s0x31da190ec6d00001:0x177800346faf7460!8m2!3d1.3580997!4d103.8335532!16s%2Fg%2F11c5_x_0_0"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Open Tarius Technology in Google Maps"
-                  style={{
-                    position: 'absolute',
-                    top: 16,
-                    left: 16,
-                    right: 16,
-                    zIndex: 2,
-                    background: '#ffffff',
-                    borderRadius: 12,
-                    padding: '14px 16px',
-                    boxShadow: '0 8px 24px rgba(0,0,0,0.1)',
-                    textAlign: 'left',
-                    textDecoration: 'none',
-                    display: 'block',
-                  }}
-                >
-                  <div style={{ fontSize: 14, fontWeight: 600, color: '#1a1a1a', marginBottom: 2 }}>
-                    Tarius Technology
-                  </div>
-                  <div style={{ fontSize: 11.5, color: '#6b7280', marginBottom: 6 }}>
-                    #07-54, Midview City, 20 Sin Ming Lane, Singapore 573968
-                  </div>
-                  <div style={{ fontSize: 12, fontWeight: 500, color: '#ef0715' }}>
-                    Open in Google Maps ↗
-                  </div>
-                </a>
+                
               </div>
             ) : (
               <div className="tarius-contact-media">

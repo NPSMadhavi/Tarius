@@ -98,7 +98,7 @@ export const About: React.FC<AboutProps> = ({ onLearnMoreClick }) => {
         .tarius-about-section {
           width: 100%;
           background-color: transparent;
-          padding: 36px 24px 80px;
+          padding: 28px 24px 80px;
           display: flex;
           justify-content: center;
           align-items: center;

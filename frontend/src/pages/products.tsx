@@ -377,13 +377,6 @@ export default function ProductsPage() {
           container-type: inline-size;
         }
 
-        @container products-page (max-width: 1360px) {
-          .tarius-footer .tarius-scroll-top {
-            position: static !important;
-            margin: 0 auto 24px;
-          }
-        }
-
         @container (max-width: 1120px) {
           #catalog .tarius-pp-tab {
             padding: 8px 10px;
