@@ -14,6 +14,7 @@ import ProductsPage from './pages/products'
 import ContactPage from './pages/contact'
 import TermsAndConditionsPage from './pages/terms-and-conditions'
 import PrivacyPolicyPage from './pages/privacy-policy'
+import NotFound from './pages/NotFound'
 import BannerPopup from './components/banner-popup'
 import { loadRecaptchaScript } from './utils/recaptcha'
 
@@ -62,6 +63,20 @@ function isPrivacyRoute() {
   return path === '/privacy-policy' || path === '/privacy'
 }
 
+function isNotFoundRoute() {
+  const path = window.location.pathname.replace(/\/+$/, '')
+  if (path === '' || path === '/') return false
+  return (
+    !isAdminRoute() &&
+    !isAboutRoute() &&
+    !isServicesRoute() &&
+    !isProductsRoute() &&
+    !isContactRoute() &&
+    !isTermsRoute() &&
+    !isPrivacyRoute()
+  )
+}
+
 const ADMIN_SESSION_MS = 30 * 60 * 1000 // 30 minutes
 
 function hasValidAdminSession() {
@@ -93,6 +108,7 @@ function App() {
   const [showContact, setShowContact] = useState(isContactRoute)
   const [showTerms, setShowTerms] = useState(isTermsRoute)
   const [showPrivacy, setShowPrivacy] = useState(isPrivacyRoute)
+  const [showNotFound, setShowNotFound] = useState(isNotFoundRoute)
   const [adminAuthenticated, setAdminAuthenticated] = useState(hasValidAdminSession)
 
   useEffect(() => {
@@ -126,6 +142,7 @@ function App() {
       setShowContact(isContactRoute())
       setShowTerms(isTermsRoute())
       setShowPrivacy(isPrivacyRoute())
+      setShowNotFound(isNotFoundRoute())
     }
     window.addEventListener('hashchange', onRouteChange)
     window.addEventListener('popstate', onRouteChange)
@@ -218,6 +235,18 @@ function App() {
 
   if (showPrivacy && !showAdmin) {
     return <PrivacyPolicyPage />
+  }
+
+  if (showNotFound && !showAdmin) {
+    return (
+      <NotFound
+        onBackHome={() => {
+          window.history.pushState({}, '', '/')
+          setShowNotFound(false)
+          window.scrollTo({ top: 0, behavior: 'auto' })
+        }}
+      />
+    )
   }
 
   return (
