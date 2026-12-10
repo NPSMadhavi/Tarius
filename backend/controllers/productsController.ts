@@ -1,6 +1,7 @@
 import type { Request, Response } from "express";
 import { pool } from "../config/db.js";
 import { notifyAllSubscribers } from "../utils/emailService.js";
+import { normalizeImageUrl } from "../utils/imageStorage.js";
 
 export async function getProductCategories(_req: Request, res: Response) {
   try {
@@ -101,6 +102,46 @@ export async function deleteProductCategory(req: Request, res: Response) {
   }
 }
 
+interface ProductImageItem {
+  url: string;
+  is_cover?: boolean;
+}
+
+/**
+ * Normalizes the image list sent by the admin UI. Base64 data URLs (for
+ * example images extracted from an uploaded document) are written to the
+ * shared uploads directory so they are served as `/uploads/...` URLs in every
+ * environment instead of being stored as huge inline strings.
+ */
+function normalizeProductImages(rawImages: unknown): ProductImageItem[] {
+  if (!Array.isArray(rawImages)) return [];
+
+  const normalized: ProductImageItem[] = [];
+  for (const item of rawImages) {
+    let rawUrl: unknown;
+    let isCover = false;
+
+    if (typeof item === "string") {
+      rawUrl = item;
+    } else if (item && typeof item === "object") {
+      const record = item as { url?: unknown; is_cover?: unknown };
+      rawUrl = record.url;
+      isCover = record.is_cover === true;
+    }
+
+    const url = normalizeImageUrl(rawUrl);
+    if (url) {
+      normalized.push({ url, is_cover: isCover });
+    }
+  }
+
+  if (normalized.length > 0 && !normalized.some((image) => image.is_cover)) {
+    normalized[0] = { ...normalized[0], is_cover: true };
+  }
+
+  return normalized;
+}
+
 function resolveCoverUrl(images: unknown, fallbackUrl: unknown): string | null {
   if (Array.isArray(images) && images.length > 0) {
     const cover = images.find((img: any) => img && img.is_cover && img.url);
@@ -140,7 +181,8 @@ export async function createProduct(req: Request, res: Response) {
     res.status(400).json({ success: false, message: "name is required" });
     return;
   }
-  const coverUrl = resolveCoverUrl(images, image_url);
+  const normalizedImages = normalizeProductImages(images);
+  const coverUrl = resolveCoverUrl(normalizedImages, normalizeImageUrl(image_url));
   try {
     const { rows } = await pool.query(
       `INSERT INTO products
@@ -155,7 +197,7 @@ export async function createProduct(req: Request, res: Response) {
         detailed_description || null,
         specs || null,
         coverUrl,
-        JSON.stringify(Array.isArray(images) ? images : []),
+        JSON.stringify(normalizedImages),
         spec_section ? JSON.stringify(spec_section) : null,
         feature_section ? JSON.stringify(feature_section) : null,
       ]
@@ -188,7 +230,12 @@ export async function updateProduct(req: Request, res: Response) {
     spec_section,
     feature_section,
   } = req.body;
-  const coverUrl = images !== undefined ? resolveCoverUrl(images, image_url) : image_url ?? null;
+  const normalizedImages = images !== undefined ? normalizeProductImages(images) : null;
+  const normalizedImageUrl = normalizeImageUrl(image_url);
+  const coverUrl =
+    normalizedImages !== null
+      ? resolveCoverUrl(normalizedImages, normalizedImageUrl)
+      : normalizedImageUrl;
   try {
     const { rows } = await pool.query(
       `UPDATE products SET
@@ -212,7 +259,7 @@ export async function updateProduct(req: Request, res: Response) {
         detailed_description ?? null,
         specs ?? null,
         coverUrl,
-        images !== undefined ? JSON.stringify(Array.isArray(images) ? images : []) : null,
+        normalizedImages !== null ? JSON.stringify(normalizedImages) : null,
         spec_section !== undefined ? (spec_section ? JSON.stringify(spec_section) : null) : null,
         feature_section !== undefined ? (feature_section ? JSON.stringify(feature_section) : null) : null,
         id,
@@ -447,12 +494,10 @@ export async function importProductFromDocument(req: Request, res: Response) {
     const lowerName = fileName.toLowerCase();
     const lowerMime = (mimeType || "").toLowerCase();
 
-    let imageUrl: string | null = null;
     let images: string[] = [];
     let extractedText = "";
 
     if (lowerMime.startsWith("image/") || /\.(png|jpe?g|webp|gif|bmp|svg)$/i.test(lowerName)) {
-      imageUrl = fileData;
       images = [fileData];
       extractedText = cleanFileNameToTitle(fileName);
     } else if (lowerMime === "application/pdf" || lowerName.endsWith(".pdf")) {
@@ -517,7 +562,6 @@ export async function importProductFromDocument(req: Request, res: Response) {
             }
             if (extractedImgs.length > 0) {
               images = extractedImgs;
-              imageUrl = extractedImgs[0];
             }
           } catch {
             // ignore image extraction errors
@@ -551,7 +595,6 @@ export async function importProductFromDocument(req: Request, res: Response) {
         );
         if (extractedImgs.length > 0) {
           images = extractedImgs;
-          imageUrl = extractedImgs[0];
         }
       } catch {
         // ignore image extraction errors
@@ -563,13 +606,23 @@ export async function importProductFromDocument(req: Request, res: Response) {
 
     const parsedProduct = parseDocumentTextToProduct(extractedText, fileName);
 
+    // Persist extracted base64 images to the uploads directory so both the
+    // admin preview and the public site use normal `/uploads/...` URLs. This
+    // keeps request payloads small and makes document images behave exactly
+    // like manually uploaded images in every environment.
+    const imageItems = normalizeProductImages(
+      images.map((url, idx) => ({ url, is_cover: idx === 0 }))
+    );
+    const coverImageUrl =
+      imageItems.find((image) => image.is_cover)?.url || imageItems[0]?.url || null;
+
     if (parseOnly) {
       res.status(200).json({
         success: true,
         data: {
           ...parsedProduct,
-          image_url: imageUrl,
-          images: images.map((url, idx) => ({ url, is_cover: idx === 0 })),
+          image_url: coverImageUrl,
+          images: imageItems,
         },
       });
       return;
@@ -587,8 +640,8 @@ export async function importProductFromDocument(req: Request, res: Response) {
         parsedProduct.description,
         parsedProduct.detailed_description,
         parsedProduct.specs,
-        imageUrl,
-        JSON.stringify(images),
+        coverImageUrl,
+        JSON.stringify(imageItems),
         parsedProduct.spec_section ? JSON.stringify(parsedProduct.spec_section) : null,
         parsedProduct.feature_section ? JSON.stringify(parsedProduct.feature_section) : null,
       ]

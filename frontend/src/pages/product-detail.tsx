@@ -1,7 +1,87 @@
 import { useEffect, useState } from 'react';
+import tariusLogo from '../assets/tarius-logo.png';
 
-export function ProductPlaceholder({ category }: { category: string }) {
-  const c = category.toLowerCase();
+export function ProductPlaceholder({ category: _category }: { category: string }) {
+  void _unusedPlaceholderHelper;
+  return (
+    <div
+      style={{
+        width: '100%',
+        height: '100%',
+        padding: '10px',
+        boxSizing: 'border-box',
+        backgroundColor: '#ffffff',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+      }}
+    >
+      <div
+        style={{
+          width: '100%',
+          height: '100%',
+          borderRadius: '12px',
+          border: '1px solid #e5e7eb',
+          backgroundColor: '#f8f9fb',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          padding: '16px',
+          boxSizing: 'border-box',
+          textAlign: 'center',
+        }}
+      >
+        <svg
+          width="98"
+          height="98"
+          viewBox="0 0 64 64"
+          fill="none"
+          stroke="#94a3b8"
+          strokeWidth="3.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+          style={{ marginBottom: '12px', flexShrink: 0 }}
+        >
+          <rect x="18" y="18" width="28" height="28" rx="4" />
+          <rect x="25" y="25" width="14" height="14" rx="2" />
+          <path d="M24 10v8M32 10v8M40 10v8" />
+          <path d="M24 46v8M32 46v8M40 46v8" />
+          <path d="M10 24h8M10 32h8M10 40h8" />
+          <path d="M46 24h8M46 32h8M46 40h8" />
+        </svg>
+        <img
+          src={tariusLogo}
+          alt="Tarius Technology"
+          style={{
+            height: '24px',
+            width: 'auto',
+            objectFit: 'contain',
+            marginBottom: '10px',
+            pointerEvents: 'none',
+          }}
+        />
+        <span
+          style={{
+            fontSize: '11px',
+            fontWeight: 600,
+            letterSpacing: '0.1em',
+            textTransform: 'uppercase',
+            color: '#6b7280',
+            lineHeight: 1.3,
+          }}
+        >
+          NO IMAGE AVAILABLE
+        </span>
+        
+      </div>
+    </div>
+  );
+}
+
+function _unusedPlaceholderHelper() {
+  const c = '';
   const p = {
     fill: 'none',
     stroke: 'currentColor',

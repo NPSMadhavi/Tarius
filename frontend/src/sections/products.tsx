@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { fetchWithRetry } from '../utils/fetchWithRetry';
+import tariusLogo from '../assets/tarius-logo.png';
 
 interface ProductItem {
   id: number;
@@ -445,27 +446,77 @@ export const Products: React.FC = () => {
                         />
                       ) : (
                         <div
-                          className="tarius-coverflow-placeholder"
                           style={{
-                            display: 'flex',
-                            flexDirection: 'column',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            gap: '12px',
                             width: '100%',
                             height: '100%',
-                            background: 'linear-gradient(180deg, #fafafa 0%, #f1f2f4 100%)',
+                            padding: '10px',
+                            boxSizing: 'border-box',
+                            backgroundColor: '#ffffff',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
                           }}
                         >
-                          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#ef0715" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                            <rect x="3" y="3" width="18" height="18" rx="3" />
-                            <line x1="7" y1="8" x2="17" y2="8" />
-                            <line x1="7" y1="12" x2="17" y2="12" />
-                            <line x1="7" y1="16" x2="13" y2="16" />
-                          </svg>
-                          <span style={{ fontSize: '12px', fontWeight: 500, letterSpacing: '0.14em', color: '#6b7280', textTransform: 'uppercase' }}>
-                            IMAGE COMING SOON
-                          </span>
+                          <div
+                            style={{
+                              width: '100%',
+                              height: '100%',
+                              borderRadius: '12px',
+                              border: '1px solid #e5e7eb',
+                              backgroundColor: '#f8f9fb',
+                              display: 'flex',
+                              flexDirection: 'column',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              padding: '16px',
+                              boxSizing: 'border-box',
+                              textAlign: 'center',
+                            }}
+                          >
+                            <svg
+                              width="98"
+                              height="98"
+                              viewBox="0 0 64 64"
+                              fill="none"
+                              stroke="#94a3b8"
+                              strokeWidth="3.2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              aria-hidden="true"
+                              style={{ marginBottom: '12px', flexShrink: 0 }}
+                            >
+                              <rect x="18" y="18" width="28" height="28" rx="4" />
+                              <rect x="25" y="25" width="14" height="14" rx="2" />
+                              <path d="M24 10v8M32 10v8M40 10v8" />
+                              <path d="M24 46v8M32 46v8M40 46v8" />
+                              <path d="M10 24h8M10 32h8M10 40h8" />
+                              <path d="M46 24h8M46 32h8M46 40h8" />
+                            </svg>
+                            <img
+                              src={tariusLogo}
+                              alt="Tarius Technology"
+                              style={{
+                                height: '24px',
+                                width: 'auto',
+                                objectFit: 'contain',
+                                marginBottom: '10px',
+                                pointerEvents: 'none',
+                              }}
+                            />
+                            <span
+                              style={{
+                                fontSize: '11px',
+                                fontWeight: 600,
+                                letterSpacing: '0.1em',
+                                textTransform: 'uppercase',
+                                color: '#6b7280',
+                                lineHeight: 1.3,
+                              }}
+                            >
+                              NO IMAGE AVAILABLE
+                            </span>
+                           
+                          </div>
                         </div>
                       )}
                     </div>
