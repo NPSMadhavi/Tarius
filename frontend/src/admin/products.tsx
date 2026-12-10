@@ -1039,63 +1039,6 @@ export const ProductsModule: React.FC<ProductsModuleProps> = ({
             >
               + Upload Document
             </button>
-            <button
-              type="button"
-              className="admin-cta-btn admin-cta-outline"
-              onClick={() => {
-                setPreviewImgIdx(0);
-                setMode('preview');
-              }}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 7,
-                padding: '9px 18px',
-                borderRadius: 10,
-                border: '1px solid #1a1a1a',
-                background: '#ffffff',
-                color: '#1a1a1a',
-                fontSize: 13.5,
-                fontWeight: 600,
-                cursor: 'pointer',
-                fontFamily: 'inherit',
-              }}
-            >
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-                <circle cx="12" cy="12" r="3" />
-              </svg>
-              Preview
-            </button>
-            <button
-              type="button"
-              className="admin-cta-btn admin-cta-primary"
-              onClick={() => handleSaveProduct()}
-              disabled={saving}
-              style={{
-                padding: '9px 20px',
-                borderRadius: 10,
-                border: 'none',
-                background: '#ef0715',
-                color: '#ffffff',
-                fontSize: 13.5,
-                fontWeight: 600,
-                cursor: 'pointer',
-                fontFamily: 'inherit',
-              }}
-            >
-              {saving ? 'Saving...' : 'Save Product'}
-            </button>
           </div>
         </div>
 
@@ -1836,6 +1779,97 @@ export const ProductsModule: React.FC<ProductsModuleProps> = ({
               </div>
             )}
           </section>
+
+          {/* BOTTOM ACTION BAR */}
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'flex-end',
+              alignItems: 'center',
+              gap: 10,
+              padding: '20px 0 4px',
+            }}
+          >
+            <button
+              type="button"
+              className="admin-cta-btn admin-cta-secondary"
+              onClick={() => setMode('list')}
+              disabled={saving}
+              style={{
+                height: 42,
+                padding: '0 20px',
+                borderRadius: 10,
+                border: '1px solid #d1d5db',
+                background: '#ffffff',
+                color: '#111827',
+                fontSize: 13.5,
+                fontWeight: 600,
+                cursor: 'pointer',
+                fontFamily: 'inherit',
+              }}
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              className="admin-cta-btn admin-cta-outline"
+              onClick={() => {
+                setPreviewImgIdx(0);
+                setMode('preview');
+              }}
+              disabled={saving}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 7,
+                height: 42,
+                padding: '0 18px',
+                borderRadius: 10,
+                border: '1px solid #1a1a1a',
+                background: '#ffffff',
+                color: '#1a1a1a',
+                fontSize: 13.5,
+                fontWeight: 600,
+                cursor: 'pointer',
+                fontFamily: 'inherit',
+              }}
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+              Preview
+            </button>
+            <button
+              type="submit"
+              className="admin-cta-btn admin-cta-primary"
+              disabled={saving}
+              style={{
+                height: 42,
+                padding: '0 20px',
+                borderRadius: 10,
+                border: 'none',
+                background: '#ef0715',
+                color: '#ffffff',
+                fontSize: 13.5,
+                fontWeight: 600,
+                cursor: 'pointer',
+                fontFamily: 'inherit',
+              }}
+            >
+              {saving ? 'Saving...' : 'Save Product'}
+            </button>
+          </div>
         </form>
       </div>
     );

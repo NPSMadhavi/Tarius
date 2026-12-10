@@ -666,7 +666,7 @@ export const EnquiryModule: React.FC<EnquiryModuleProps> = ({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            zIndex: 1000,
+            zIndex: 4000,
             padding: 20,
           }}
         >

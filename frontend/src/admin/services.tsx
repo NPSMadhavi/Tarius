@@ -87,6 +87,10 @@ export const ServicesModule: React.FC<ServicesModuleProps> = ({
       setServiceError('Service title and description are required.');
       return;
     }
+    if (!svcImageUrl) {
+      setServiceError('Service image is required.');
+      return;
+    }
     setServiceSaving(true);
     setServiceError('');
 
@@ -296,7 +300,7 @@ export const ServicesModule: React.FC<ServicesModuleProps> = ({
               </div>
               <div>
                 <div style={{ marginBottom: 6, color: '#374151', fontSize: 12.5, fontWeight: 500 }}>
-                  Service Image
+                  Service Image *
                 </div>
                 {svcImageUrl ? (
                   <img

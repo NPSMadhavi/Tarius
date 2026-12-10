@@ -1,8 +1,37 @@
 import nodemailer from "nodemailer";
 import { pool } from "../config/db.js";
+import path from "path";
+import fs from "fs";
 
 const BRAND_RED = "#ef0715";
-const DEFAULT_WEBSITE_URL = "https://tariustechnology.com";
+const DEFAULT_WEBSITE_URL = "https://tarius.netopsys.in";
+const LOGO_CID = "tarius-logo@tarius";
+
+function getLogoPath(): string {
+  // In both dev and compiled dist, resolve relative to the project root
+  // backend/index.ts sets backendRoot = project root; we mirror that logic here
+  const backendRoot = __dirname.endsWith("dist" + path.sep) || __dirname.endsWith("dist")
+    ? path.resolve(__dirname, "..")
+    : __dirname.includes(path.sep + "dist" + path.sep)
+      ? path.resolve(__dirname, "..", "..", "..")
+      : path.resolve(__dirname, "..");
+
+  const candidates = [
+    // Compiled: backend/dist/utils/ → backend/ → frontend/src/assets/
+    path.resolve(__dirname, "..", "..", "..", "frontend", "src", "assets", "tarius-logo.png"),
+    // Dev: backend/utils/ → backend/ → frontend/src/assets/
+    path.resolve(__dirname, "..", "..", "frontend", "src", "assets", "tarius-logo.png"),
+    // Relative to backendRoot
+    path.resolve(backendRoot, "..", "frontend", "src", "assets", "tarius-logo.png"),
+    // Env override
+    ...(process.env.EMAIL_LOGO_PATH ? [process.env.EMAIL_LOGO_PATH] : []),
+  ];
+
+  for (const p of candidates) {
+    if (fs.existsSync(p)) return p;
+  }
+  return candidates[2]; // return best guess for logging even if missing
+}
 
 function getWebsiteUrl(): string {
   return (process.env.WEBSITE_URL || DEFAULT_WEBSITE_URL).replace(/\/+$/, "");
@@ -10,10 +39,6 @@ function getWebsiteUrl(): string {
 
 function getBackendUrl(): string {
   return (process.env.BACKEND_URL || "http://localhost:5000").replace(/\/+$/, "");
-}
-
-function getLogoUrl(): string {
-  return process.env.EMAIL_LOGO_URL || `${getWebsiteUrl()}/assets/tarius-logo.png`;
 }
 
 function escapeHtml(input: string): string {
@@ -99,12 +124,28 @@ async function sendHtmlEmail(params: {
   const fromName = process.env.SMTP_FROM_NAME || "Tarius Technology";
   const fromEmail = process.env.SMTP_FROM_EMAIL || process.env.SMTP_USER;
 
+  // Build CID logo attachment — only attach if the file exists
+  const logoPath = getLogoPath();
+  const logoAttachment = fs.existsSync(logoPath)
+    ? [{
+        filename: "tarius-logo.png",
+        path: logoPath,
+        cid: LOGO_CID,
+        contentType: "image/png",
+      }]
+    : [];
+
+  if (!fs.existsSync(logoPath)) {
+    console.warn(`[emailService] Logo not found at: ${logoPath}`);
+  }
+
   try {
     await transporter.sendMail({
       from: `"${fromName}" <${fromEmail}>`,
       to: params.to,
       subject: params.subject,
       html: params.html,
+      attachments: logoAttachment,
     });
     await logEmailDelivery({
       recipient: params.to,
@@ -127,7 +168,6 @@ async function sendHtmlEmail(params: {
 
 function wrapEmailLayout(title: string, bodyHtml: string, footerExtraHtml = ""): string {
   const websiteUrl = getWebsiteUrl();
-  const logoUrl = getLogoUrl();
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -146,7 +186,7 @@ function wrapEmailLayout(title: string, bodyHtml: string, footerExtraHtml = ""):
           <tr>
             <td style="padding:24px 28px 16px;border-bottom:1px solid #f0f0f0;">
               <a href="${websiteUrl}" target="_blank" style="text-decoration:none;display:inline-block;">
-                <img src="${logoUrl}" alt="Tarius Technology" height="32" style="display:block;border:0;max-width:220px;height:auto;" />
+                <img src="cid:${LOGO_CID}" alt="Tarius Technology" height="32" style="display:block;border:0;max-width:220px;height:auto;" />
               </a>
             </td>
           </tr>
