@@ -2,6 +2,7 @@ import type { Request, Response } from "express";
 import { pool } from "../config/db.js";
 import { notifyAllSubscribers } from "../utils/emailService.js";
 import { normalizeImageUrl } from "../utils/imageStorage.js";
+import { extractPdfImages } from "../utils/pdfImageExtractor.js";
 
 export async function getProductCategories(_req: Request, res: Response) {
   try {
@@ -569,6 +570,19 @@ export async function importProductFromDocument(req: Request, res: Response) {
         }
         if (typeof parser.destroy === "function") {
           await parser.destroy();
+        }
+      }
+
+      // pdf-parse's image extraction needs the native @napi-rs/canvas module
+      // and a recent pdf-parse version. Production servers that are missing
+      // either silently return no images, so fall back to reading image
+      // XObjects directly from the PDF. This keeps document image import
+      // working in local, Plesk and other deployment environments.
+      if (images.length === 0) {
+        try {
+          images = extractPdfImages(buffer).map((image) => image.dataUrl);
+        } catch {
+          // Keep the text-only result if the fallback cannot parse the file.
         }
       }
     } else if (

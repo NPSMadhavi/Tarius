@@ -112,6 +112,7 @@ export const ProductsModule: React.FC<ProductsModuleProps> = ({
 
   // List modals
   const [viewTarget, setViewTarget] = useState<ProductRecord | null>(null);
+  const [viewImgIdx, setViewImgIdx] = useState(0);
   const [searchQuery, setSearchQuery] = useState('');
   const [deleteTarget, setDeleteTarget] = useState<ProductRecord | null>(null);
   const [categoryDeleteTarget, setCategoryDeleteTarget] = useState<string | null>(null);
@@ -1876,6 +1877,16 @@ export const ProductsModule: React.FC<ProductsModuleProps> = ({
   }
 
   // ==================== PRODUCTS DASHBOARD (LIST) ====================
+  const viewImages: ProductImageItem[] =
+    viewTarget
+      ? viewTarget.images && viewTarget.images.length > 0
+        ? viewTarget.images
+        : viewTarget.image_url
+          ? [{ url: viewTarget.image_url }]
+          : []
+      : [];
+  const activeViewImgIdx = Math.min(viewImgIdx, Math.max(viewImages.length - 1, 0));
+
   return (
     <div style={{ width: '100%' }}>
       <div
@@ -2030,7 +2041,10 @@ export const ProductsModule: React.FC<ProductsModuleProps> = ({
               >
                 <button
                   type="button"
-                  onClick={() => setViewTarget(p)}
+                  onClick={() => {
+                    setViewImgIdx(0);
+                    setViewTarget(p);
+                  }}
                   title="View"
                   aria-label="View"
                   style={{
@@ -2173,16 +2187,26 @@ export const ProductsModule: React.FC<ProductsModuleProps> = ({
                 Model: {viewTarget.model}
               </p>
             )}
-            {(viewTarget.images && viewTarget.images.length > 0 ? viewTarget.images : viewTarget.image_url ? [{ url: viewTarget.image_url }] : []).length > 0 && (
-              <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginBottom: 16 }}>
-                {(viewTarget.images && viewTarget.images.length > 0 ? viewTarget.images : [{ url: viewTarget.image_url! }]).map((img, idx) => (
-                  <img
-                    key={idx}
-                    src={img.url}
-                    alt={`${viewTarget.name} ${idx + 1}`}
-                    style={{ width: idx === 0 ? '100%' : 110, maxHeight: idx === 0 ? 240 : 80, objectFit: 'contain', background: '#f9fafb', borderRadius: 10, border: '1px solid #e5e7eb', padding: 6 }}
-                  />
-                ))}
+            {viewImages.length > 0 && (
+              <div style={{ marginBottom: 16 }}>
+                <img
+                  src={viewImages[activeViewImgIdx].url}
+                  alt={`${viewTarget.name} ${activeViewImgIdx + 1}`}
+                  style={{ width: '100%', maxHeight: 240, objectFit: 'contain', background: '#f9fafb', borderRadius: 10, border: '1px solid #e5e7eb', padding: 6, display: 'block' }}
+                />
+                {viewImages.length > 1 && (
+                  <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 10 }}>
+                    {viewImages.map((img, idx) => (
+                      <img
+                        key={idx}
+                        src={img.url}
+                        alt={`${viewTarget.name} ${idx + 1}`}
+                        onClick={() => setViewImgIdx(idx)}
+                        style={{ width: 110, height: 80, objectFit: 'contain', background: '#f9fafb', borderRadius: 10, border: idx === activeViewImgIdx ? '2px solid #ef0715' : '1px solid #e5e7eb', padding: 6, cursor: 'pointer' }}
+                      />
+                    ))}
+                  </div>
+                )}
               </div>
             )}
             {viewTarget.description && (

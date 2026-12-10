@@ -745,7 +745,13 @@ export default function ProductDetailView({
               </div>
               <button
                 type="button"
-                onClick={onBack}
+                onClick={() => {
+                  if (new URLSearchParams(window.location.search).get('from') === 'home') {
+                    window.location.href = '/products';
+                    return;
+                  }
+                  onBack();
+                }}
                 style={{
                   padding: '10px 18px',
                   borderRadius: 999,
