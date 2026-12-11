@@ -70,14 +70,6 @@ export const EnquiryModule: React.FC<EnquiryModuleProps> = ({
   const paged = filtered.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
   const { confirm, confirmationModal } = useConfirmation();
 
-  const handleUpdateInquiryStatus = async (id: number, status: string) => {
-    await fetch(`/api/inquiries/${id}`, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ status }),
-    });
-    onRefresh();
-  };
 
   const handleDeleteInquiry = async (id: number) => {
   const confirmed = await confirm({
@@ -501,10 +493,8 @@ export const EnquiryModule: React.FC<EnquiryModuleProps> = ({
             justifyContent: 'center',
             padding: 20,
           }}
-          onClick={() => setViewTarget(null)}
         >
           <div
-            onClick={(e) => e.stopPropagation()}
             style={{
               position: 'relative',
               width: '100%',
@@ -612,32 +602,9 @@ export const EnquiryModule: React.FC<EnquiryModuleProps> = ({
                 )}
               </div>
             )}
-            <div style={{ fontSize: 12, color: '#6b7280', marginBottom: 16 }}>
-              Status: <strong>{viewTarget.status}</strong> · Submitted:{' '}
-              {viewTarget.created_at ? new Date(viewTarget.created_at).toLocaleString() : '—'}
-            </div>
+            
             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10 }}>
-              {viewTarget.status === 'new' && (
-                <button
-                  type="button"
-                  onClick={async () => {
-                    await handleUpdateInquiryStatus(viewTarget.id, 'reviewed');
-                    setViewTarget({ ...viewTarget, status: 'reviewed' });
-                  }}
-                  style={{
-                    padding: '8px 16px',
-                    borderRadius: 8,
-                    border: 'none',
-                    background: '#ef0715',
-                    color: '#ffffff',
-                    fontWeight: 600,
-                    cursor: 'pointer',
-                    fontFamily: 'inherit',
-                  }}
-                >
-                  Mark Reviewed
-                </button>
-              )}
+          
               <button
                 type="button"
                 onClick={() => setViewTarget(null)}
@@ -658,7 +625,6 @@ export const EnquiryModule: React.FC<EnquiryModuleProps> = ({
       )}
       {previewAttachment && (
         <div
-          onClick={() => setPreviewAttachment(null)}
           style={{
             position: 'fixed',
             inset: 0,

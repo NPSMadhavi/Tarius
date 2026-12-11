@@ -125,6 +125,7 @@ function PromiseMeters() {
   return (
     <div ref={trackRef} style={{ position: 'relative', minHeight: '280vh' }}>
       <div
+        className="tarius-ap-promise-sticky"
         style={{
           position: 'sticky',
           top: '96px',
@@ -134,6 +135,7 @@ function PromiseMeters() {
         }}
       >
         <div
+          className="tarius-ap-promise-grid"
           style={{
             width: '100%',
             display: 'grid',
@@ -152,6 +154,7 @@ function PromiseMeters() {
         </h2>
 
         <div
+          className="tarius-ap-promise-stage"
           style={{
             position: 'relative',
             marginTop: '44px',
@@ -474,7 +477,7 @@ export default function AboutPage() {
         /* HERO */
         .tarius-ap-hero {
           background: linear-gradient(to bottom, #f6f6f6, #efefef);
-          padding: 150px 0 96px;
+          padding: 150px 0 72px;
         }
 
         .tarius-ap-breadcrumb {
@@ -625,7 +628,7 @@ export default function AboutPage() {
         /* WHO WE ARE */
         .tarius-ap-who {
           background-color: #fbfaf8;
-          padding: 200px 0;
+          padding: 120px 0;
           overflow-x: hidden;
         }
 
@@ -713,7 +716,7 @@ export default function AboutPage() {
         .tarius-ap-what-grid.visible > *:nth-child(4) { animation-delay: 620ms; }
         .tarius-ap-what {
           background-color: #f3f3f3;
-          padding: 200px 0;
+          padding: 120px 0;
         }
 
         .tarius-ap-what-grid {
@@ -814,7 +817,7 @@ export default function AboutPage() {
           border-top: 1px solid rgba(0, 0, 0, 0.06);
           border-bottom: 1px solid rgba(0, 0, 0, 0.06);
           background-color: #ffffff;
-          padding: 200px 0;
+          padding: 120px 0;
         }
 
         .tarius-ap-meters {
@@ -936,17 +939,51 @@ export default function AboutPage() {
         }
 
         @media (max-width: 960px) {
+          .tarius-ap-hero {
+            padding: 150px 0 56px !important;
+          }
+          .tarius-ap-who,
+          .tarius-ap-what,
+          .tarius-ap-promise {
+            padding: 64px 0 !important;
+          }
+          .tarius-ap-cta-section {
+            padding: 40px 0 56px !important;
+          }
           .tarius-ap-section-title {
             font-size: 32px;
           }
           .tarius-ap-bento {
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: 1fr;
             grid-template-rows: auto;
+            gap: 14px;
           }
+          .tarius-ap-bento > :nth-child(1) { order: 1; }
+          .tarius-ap-bento > :nth-child(2) { order: 3; grid-column: auto; grid-row: auto; height: 240px; }
+          .tarius-ap-bento > :nth-child(3) { order: 2; }
+          .tarius-ap-bento > :nth-child(4) { order: 4; }
+          .tarius-ap-bento > :nth-child(5) { order: 5; }
           .tarius-ap-bento-tall {
-            grid-column: span 2;
+            grid-column: auto;
             grid-row: auto;
-            height: 300px;
+            height: 240px;
+          }
+          .tarius-ap-bento-img-card {
+            height: 240px;
+          }
+          .tarius-ap-bento-stat {
+            flex-direction: row;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 16px;
+            padding: 20px 24px;
+          }
+          .tarius-ap-bento-num {
+            flex-shrink: 0;
+            line-height: 1;
+          }
+          .tarius-ap-bento-text {
+            max-width: none;
           }
           .tarius-ap-who-grid,
           .tarius-ap-what-grid {
@@ -961,6 +998,37 @@ export default function AboutPage() {
             grid-row: 2;
             height: 20px;
             gap: 3px;
+          }
+          .tarius-ap-promise-sticky {
+            min-height: auto !important;
+            align-items: flex-start !important;
+            padding-top: 0px;
+            padding-bottom: 0px;
+          }
+          .tarius-ap-promise .tarius-ap-section-title {
+            margin-top: 12px !important;
+          }
+          .tarius-ap-promise-grid {
+            gap: 8px !important;
+          }
+          .tarius-ap-promise-stage {
+            min-height: 210px !important;
+            margin-top: 12px !important;
+          }
+          .tarius-ap-promise-stage > div {
+            gap: 10px !important;
+          }
+          .tarius-ap-promise-stage p {
+            margin-top: 12px !important;
+          }
+          .tarius-ap-promise-progress {
+            margin-top: 2px !important;
+          }
+          .tarius-ap-promise-progress > button > div {
+            margin-bottom: 6px !important;
+          }
+          .tarius-ap-promise-image img {
+            transform: scale(1) !important;
           }
         }
       `}</style>

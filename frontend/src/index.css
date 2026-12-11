@@ -28,9 +28,17 @@
 
 /* Light theme enforced across all devices */
 
-.grecaptcha-badge {
-  transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1) !important;
-  will-change: right, transform;
+/* Keep the light scheme on the root, body and native controls so mobile
+   browsers never render inputs, selects, scrollbars or form UI in dark mode. */
+html,
+body,
+button,
+input,
+select,
+textarea,
+option,
+optgroup {
+  color-scheme: only light;
 }
 
 @media (min-width: 1401px) and (max-width: 1649px) {
@@ -266,11 +274,21 @@ code {
   }
 }
 
-/* Smooth hover transition for Google reCAPTCHA v3 badge */
-.grecaptcha-badge {
-  transition: right 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1) !important;
-  will-change: right;
+/* Smooth hover slide for the Google reCAPTCHA v3 badge.
+   Google expands the badge by switching its inline `right` from -186px to 0.
+   Animating `right` forces a layout on every frame and looks jerky, so pin
+   `right` and animate the compositor-friendly `transform` instead. The
+   resting and expanded positions are exactly the same as before. */
+.grecaptcha-badge[data-style='bottomright'] {
+  right: -186px !important;
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.grecaptcha-badge[data-style='bottomright']:hover {
+  transform: translate3d(-186px, 0, 0);
 }
 
 @media (min-width: 768px) {
@@ -629,7 +647,7 @@ video {
   }
 
   .tarius-ap-root #top > .tarius-ap-hero {
-    padding-top: 124px;
+    padding-top: 148px;
     padding-bottom: clamp(64px, 8vh, 108px);
   }
 
@@ -1340,6 +1358,95 @@ li {
     white-space: nowrap !important;
   }
 }
+/* Enquiries table - 125% display scale only */
+
+@media (min-resolution: 1.2dppx)
+  and (max-resolution: 1.35dppx) {
+
+  .tarius-enquiry-module {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .tarius-enq-table-scroll {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .tarius-enq-table {
+    width: 100% !important;
+    min-width: 1240px !important;
+    table-layout: auto !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+  }
+
+  .tarius-enq-table th,
+  .tarius-enq-table td {
+    padding: 12px 10px !important;
+    vertical-align: middle !important;
+    line-height: 1.5 !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+  }
+
+  /* Name */
+  .tarius-enq-table th:nth-child(1),
+  .tarius-enq-table td:nth-child(1) {
+    min-width: 140px !important;
+    white-space: nowrap !important;
+  }
+
+  /* Company Name */
+  .tarius-enq-table th:nth-child(2),
+  .tarius-enq-table td:nth-child(2) {
+    min-width: 130px !important;
+    white-space: normal;
+  }
+
+  /* Contact */
+  .tarius-enq-table th:nth-child(3),
+  .tarius-enq-table td:nth-child(3) {
+    min-width: 230px !important;
+    white-space: nowrap !important;
+  }
+
+  .tarius-enq-email,
+  .tarius-enq-phone {
+    white-space: nowrap !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+    line-height: 1.5 !important;
+  }
+
+  /* Date & Time */
+  .tarius-enq-table th:nth-child(4),
+  .tarius-enq-table td:nth-child(4) {
+    min-width: 180px !important;
+    white-space: nowrap !important;
+  }
+
+  /* Message */
+  .tarius-enq-table th:nth-child(5),
+  .tarius-enq-table td:nth-child(5) {
+    min-width: 150px !important;
+  }
+
+  /* Uploaded Files */
+  .tarius-enq-table th:nth-child(6),
+  .tarius-enq-table td:nth-child(6) {
+    min-width: 220px !important;
+  }
+
+  /* Action */
+  .tarius-enq-table th:nth-child(7),
+  .tarius-enq-table td:nth-child(7) {
+    min-width: 170px !important;
+    white-space: nowrap !important;
+  }
+}
 /* =========================================
    PRODUCT DETAIL PAGE - RESPONSIVE SCALING
    ========================================= */
@@ -1725,7 +1832,7 @@ li {
   box-sizing: border-box;
   background: #ffffff;
   color: #111827;
-  color-scheme: light;
+  color-scheme: only light;
   padding: 26px;
   border: 1px solid #e5e7eb;
   border-radius: 18px;

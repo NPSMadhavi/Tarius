@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light only" />
+  <meta name="supported-color-schemes" content="light" />
+  <title>Preview subject</title>
+  <style type="text/css">
+    :root {
+      color-scheme: light only;
+      supported-color-schemes: light;
+    }
+
+    /* Reassert the original light palette in clients that honor dark CSS.
+       The logo image itself already has a solid white background baked in. */
+    @media (prefers-color-scheme: dark) {
+      .email-container,
+      .email-header,
+      .email-content { background-color: #ffffff !important; }
+      .email-container { border-color: #e5e7eb !important; }
+      .email-header { border-bottom-color: #f0f0f0 !important; }
+      .email-footer { background-color: #fafafa !important; border-top-color: #eeeeee !important; color: #6b7280 !important; }
+      .email-brand-bar,
+      .email-button { background-color: #ef0715 !important; }
+      .email-heading,
+      .email-panel-title { color: #111827 !important; }
+      .email-text { color: #374151 !important; }
+      .email-text-soft { color: #4b5563 !important; }
+      .email-text-dark { color: #1a1a1a !important; }
+      .email-muted { color: #6b7280 !important; }
+      .email-footer-strong { color: #1a1a1a !important; }
+      .email-link,
+      .email-brand-text { color: #ef0715 !important; }
+      .email-button-link { color: #ffffff !important; }
+      .email-panel { background-color: #f9fafb !important; border-color: #e5e7eb !important; }
+      .email-logo { background-color: #ffffff !important; }
+    }
+
+    /* Outlook.com and the Outlook mobile apps mark recolored elements with
+       data-ogsc / data-ogsb. Restore the same light palette there. */
+    [data-ogsc] .email-container,
+    [data-ogsb] .email-container,
+    [data-ogsc] .email-header,
+    [data-ogsb] .email-header,
+    [data-ogsc] .email-content,
+    [data-ogsb] .email-content { background-color: #ffffff !important; }
+    [data-ogsc] .email-container,
+    [data-ogsb] .email-container { border-color: #e5e7eb !important; }
+    [data-ogsc] .email-header,
+    [data-ogsb] .email-header { border-bottom-color: #f0f0f0 !important; }
+    [data-ogsc] .email-footer,
+    [data-ogsb] .email-footer { background-color: #fafafa !important; border-top-color: #eeeeee !important; color: #6b7280 !important; }
+    [data-ogsc] .email-brand-bar,
+    [data-ogsb] .email-brand-bar,
+    [data-ogsc] .email-button,
+    [data-ogsb] .email-button { background-color: #ef0715 !important; }
+    [data-ogsc] .email-heading,
+    [data-ogsb] .email-heading,
+    [data-ogsc] .email-panel-title,
+    [data-ogsb] .email-panel-title { color: #111827 !important; }
+    [data-ogsc] .email-text,
+    [data-ogsb] .email-text { color: #374151 !important; }
+    [data-ogsc] .email-text-soft,
+    [data-ogsb] .email-text-soft { color: #4b5563 !important; }
+    [data-ogsc] .email-text-dark,
+    [data-ogsb] .email-text-dark { color: #1a1a1a !important; }
+    [data-ogsc] .email-muted,
+    [data-ogsb] .email-muted { color: #6b7280 !important; }
+    [data-ogsc] .email-footer-strong,
+    [data-ogsb] .email-footer-strong { color: #1a1a1a !important; }
+    [data-ogsc] .email-link,
+    [data-ogsb] .email-link,
+    [data-ogsc] .email-brand-text,
+    [data-ogsb] .email-brand-text { color: #ef0715 !important; }
+    [data-ogsc] .email-button-link,
+    [data-ogsb] .email-button-link { color: #ffffff !important; }
+    [data-ogsc] .email-panel,
+    [data-ogsb] .email-panel { background-color: #f9fafb !important; border-color: #e5e7eb !important; }
+    [data-ogsc] .email-logo,
+    [data-ogsb] .email-logo { background-color: #ffffff !important; }
+  </style>
+</head>
+<body class="email-body" style="margin:0;padding:0;font-family:'Poppins','Inter',Arial,sans-serif;color:#1a1a1a;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" class="email-outer" style="padding:24px 12px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" class="email-container" bgcolor="#ffffff" style="max-width:600px;background-color:#ffffff;border-radius:14px;overflow:hidden;border:1px solid #e5e7eb;">
+          <tr>
+            <td class="email-brand-bar" bgcolor="#ef0715" style="background-color:#ef0715;height:6px;font-size:0;line-height:0;">&nbsp;</td>
+          </tr>
+          <tr>
+            <td class="email-header" bgcolor="#ffffff" style="padding:24px 28px 16px;border-bottom:1px solid #f0f0f0;">
+              <a href="https://tarius.netopsys.in" target="_blank" style="text-decoration:none;display:inline-block;">
+                <img src="cid:tarius-logo@tarius" alt="Tarius Technology" height="32" class="email-logo" style="display:block;border:0;max-width:220px;height:auto;background-color:#ffffff;" />
+              </a>
+            </td>
+          </tr>
+          <tr>
+            <td class="email-content" bgcolor="#ffffff" style="padding:28px;">
+              
+<h1 class="email-heading" style="margin:0 0 12px;font-size:22px;font-weight:600;color:#111827;">Preview heading</h1>
+<p class="email-text" style="margin:0 0 16px;font-size:14.5px;line-height:1.65;color:#374151;">Preview text</p>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" class="email-panel" bgcolor="#f9fafb" style="background-color:#f9fafb;border:1px solid #e5e7eb;border-radius:10px;margin:0 0 20px;">
+  <tr>
+    <td class="email-text" style="padding:16px 18px;font-size:13.5px;line-height:1.6;color:#374151;">
+      <div class="email-panel-title" style="font-weight:600;color:#111827;margin-bottom:8px;">Label</div>
+      Some content
+    </td>
+  </tr>
+</table>
+<p class="email-text-soft" style="margin:0;font-size:14px;line-height:1.6;color:#4b5563;">Preview soft text</p>
+<table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 8px;">
+  <tr>
+    <td class="email-button" bgcolor="#ef0715" style="background-color:#ef0715;border-radius:999px;">
+      <a href="https://example.com" target="_blank" class="email-button-link" style="display:inline-block;padding:11px 22px;font-size:14px;font-weight:600;color:#ffffff;text-decoration:none;">View</a>
+    </td>
+  </tr>
+</table>
+            </td>
+          </tr>
+          <tr>
+            <td class="email-footer" bgcolor="#fafafa" style="padding:20px 28px;background-color:#fafafa;border-top:1px solid #eeeeee;font-size:12.5px;line-height:1.6;color:#6b7280;">
+              <strong class="email-footer-strong" style="color:#1a1a1a;">Tarius Technology Pte. Ltd.</strong><br />
+              20 Sin Ming Lane, #07-54, Midview City, Singapore 573968<br />
+              Phone: +65 6694 3186 &nbsp;|&nbsp;
+              <a href="https://tarius.netopsys.in" target="_blank" class="email-link" style="color:#ef0715;text-decoration:none;">https://tarius.netopsys.in</a>
+              <div class="email-link" style="color:#ef0715;text-decoration:underline;">Unsubscribe here</div>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

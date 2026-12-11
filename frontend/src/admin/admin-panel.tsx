@@ -19,6 +19,23 @@ export const AdminPanel: React.FC<{ onLogout: () => void }> = ({
 
   const mainRef = useRef<HTMLElement | null>(null);
 
+  // The public site stays mounted behind the fixed admin panel. Lock the
+  // document scroll so only the admin main area shows a scrollbar.
+  useEffect(() => {
+    const root = document.documentElement;
+    const body = document.body;
+    const previousRootOverflow = root.style.overflow;
+    const previousBodyOverflow = body.style.overflow;
+
+    root.style.overflow = 'hidden';
+    body.style.overflow = 'hidden';
+
+    return () => {
+      root.style.overflow = previousRootOverflow;
+      body.style.overflow = previousBodyOverflow;
+    };
+  }, []);
+
   useEffect(() => {
     sessionStorage.setItem('tarius_admin_active_module', activeModule);
     if (mainRef.current) {

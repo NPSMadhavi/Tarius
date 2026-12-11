@@ -196,9 +196,6 @@ export const ServicesModule: React.FC<ServicesModuleProps> = ({
       {isAddModalOpen && (
         <div
           role="presentation"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) handleCloseAddModal();
-          }}
           style={{
             position: 'fixed',
             inset: 0,
@@ -537,10 +534,8 @@ export const ServicesModule: React.FC<ServicesModuleProps> = ({
             justifyContent: 'center',
             padding: 20,
           }}
-          onClick={handleCancelEdit}
         >
           <div
-            onClick={(e) => e.stopPropagation()}
             style={{
               position: 'relative',
               width: '100%',

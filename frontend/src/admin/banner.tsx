@@ -445,10 +445,8 @@ export const BannerModule: React.FC<BannerModuleProps> = ({
             justifyContent: 'center',
             padding: 24,
           }}
-          onClick={() => setPreviewUrl(null)}
         >
           <div
-            onClick={(e) => e.stopPropagation()}
             style={{
               position: 'relative',
               width: '100%',

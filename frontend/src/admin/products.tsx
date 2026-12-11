@@ -1152,13 +1152,6 @@ export const ProductsModule: React.FC<ProductsModuleProps> = ({
             {showCategoryManager && (
               <div
                 role="presentation"
-                onClick={() => {
-                  if (!creatingCategory && !deletingCategory) {
-                    setShowCategoryManager(false);
-                    setCategoryDeleteTarget(null);
-                    setCategoryError('');
-                  }
-                }}
                 style={{
                   position: 'fixed',
                   inset: 0,
@@ -2134,10 +2127,8 @@ export const ProductsModule: React.FC<ProductsModuleProps> = ({
             justifyContent: 'center',
             padding: 20,
           }}
-          onClick={() => setViewTarget(null)}
         >
           <div
-            onClick={(e) => e.stopPropagation()}
             style={{
               position: 'relative',
               width: '100%',
@@ -2320,10 +2311,8 @@ export const ProductsModule: React.FC<ProductsModuleProps> = ({
             justifyContent: 'center',
             padding: 20,
           }}
-          onClick={() => setDeleteTarget(null)}
         >
           <div
-            onClick={(e) => e.stopPropagation()}
             style={{
               width: '100%',
               maxWidth: 420,
