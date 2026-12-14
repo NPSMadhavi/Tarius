@@ -567,15 +567,17 @@ export default function ProductDetailView({
             </span>
             {specTables.map((tbl, ti) => (
               <div key={ti} style={{ marginTop: ti === 0 ? 12 : 40 }}>
-                <h2
-                  style={{
-                    margin: '0 0 18px',
-                    fontSize: 'clamp(26px, 2.8vw, 38px)',
-                    fontWeight: 500,
-                  }}
-                >
-                  {tbl.tableHeading || 'Models & technical data'}
-                </h2>
+                {(ti === 0 ? (tbl.tableHeading || 'Models & technical data') : tbl.tableHeading) && (
+                  <h2
+                    style={{
+                      margin: '0 0 18px',
+                      fontSize: 'clamp(26px, 2.8vw, 38px)',
+                      fontWeight: 500,
+                    }}
+                  >
+                    {ti === 0 ? (tbl.tableHeading || 'Models & technical data') : tbl.tableHeading}
+                  </h2>
+                )}
                 {tbl.tableTitle && (
                   <h3
                     style={{

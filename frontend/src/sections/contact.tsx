@@ -777,7 +777,7 @@ export const Contact: React.FC<{ hideHeader?: boolean }> = ({ hideHeader = false
         .tarius-contact-field {
           display: flex;
           flex-direction: column;
-          gap: 6px;
+          gap: 40px;
         }
 
         .tarius-contact-label {
@@ -921,7 +921,11 @@ export const Contact: React.FC<{ hideHeader?: boolean }> = ({ hideHeader = false
           .tarius-contact-container {
             grid-template-columns: 1fr;
           }
+          .tarius-contact-form-col {
+            order: 1;
+          }
           .tarius-contact-card {
+            order: 2;
             min-height: 460px;
           }
         }
@@ -1128,11 +1132,6 @@ export const Contact: React.FC<{ hideHeader?: boolean }> = ({ hideHeader = false
                   Have a project in mind or need a reliable engineering solution?
                 </h2>
 
-                <p className="tarius-contact-subtext">
-                  Connect with our team to discuss your requirements. We&apos;re
-                  here to help you find the right products and technical support for
-                  your needs.
-                </p>
               </>
             )}
 

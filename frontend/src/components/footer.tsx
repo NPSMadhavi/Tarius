@@ -142,6 +142,10 @@ export const Footer: React.FC = () => {
           display: flex;
           align-items: center;
           justify-content: center;
+        }
+
+        .tarius-footer-star-path {
+          transform-origin: 50px 50px;
           animation: tariusStarSpin 10s linear infinite;
         }
 
@@ -350,7 +354,10 @@ export const Footer: React.FC = () => {
                       <svg width="68" height="68" viewBox="0 0 100 100">
                         <defs>
                           <clipPath id={clipId}>
-                            <path d="M50 0 Q55 45 100 50 Q55 55 50 100 Q45 55 0 50 Q45 45 50 0 Z" />
+                            <path
+                              className="tarius-footer-star-path"
+                              d="M50 0 Q55 45 100 50 Q55 55 50 100 Q45 55 0 50 Q45 45 50 0 Z"
+                            />
                           </clipPath>
                         </defs>
                         <image

@@ -51,6 +51,14 @@ optgroup {
   .tarius-contact-section .tarius-contact-container {
     max-width: 97vw !important;
   }
+
+  .tarius-nav-link {
+    font-size: 15px !important;
+  }
+
+  .tarius-nav-cta {
+    font-size: 15px !important;
+  }
 }
 
 body {
@@ -470,13 +478,40 @@ video {
     margin-bottom: var(--section-gap);
   }
 
+  .tarius-contact-section {
+    --contact-form-gap: 1.875rem;
+    --contact-field-gap: 0.625rem;
+  }
+
   .tarius-contact-section .tarius-contact-form {
-    gap: clamp(10px, var(--section-gap) + 2px, 18px);
+    gap: var(--contact-form-gap);
   }
 
   .tarius-contact-section .tarius-contact-field {
     min-width: 0;
-    gap: 4px;
+    gap: var(--contact-field-gap);
+  }
+
+  .tarius-contact-section .tarius-contact-input {
+    padding-top: 10px !important;
+  }
+
+  .tarius-contact-section .tarius-contact-textarea {
+    padding-top: 14px !important;
+  }
+
+  .tarius-home .tarius-contact-section {
+    --contact-form-gap: 1.575rem;
+    --contact-field-gap: 0.6rem;
+  }
+
+  .tarius-home .tarius-contact-section .tarius-contact-heading {
+    margin-bottom: var(--contact-form-gap, 1.375rem) !important;
+  }
+
+  .tarius-home .tarius-contact-section .tarius-contact-policy {
+    margin-top: -10px !important;
+    margin-bottom: -10px !important;
   }
 
   .tarius-contact-section .tarius-contact-input,
@@ -487,10 +522,13 @@ video {
   }
 
   .tarius-contact-section .tarius-contact-dropzone {
-    flex-direction: row;
-    flex-wrap: wrap;
+    flex-direction: column !important;
+    align-items: center;
     justify-content: center;
-    padding: clamp(14px, var(--section-gap) + 4px, 28px) 12px;
+    text-align: center;
+    gap: 8px;
+    min-height: 120px;
+    padding: 20px 16px !important;
     overflow-wrap: anywhere;
   }
 
@@ -713,8 +751,12 @@ video {
 
   .tarius-cp-root .tarius-contact-form {
     flex: 1;
-    justify-content: space-between;
-    gap: 22px;
+    gap: var(--contact-form-gap, 1.875rem);
+  }
+
+  .tarius-cp-root .tarius-contact-textarea {
+    height: 100px !important;
+    min-height: 100px !important;
   }
 
   .tarius-cp-root .tarius-contact-textarea {
@@ -833,7 +875,7 @@ video {
   }
 
   .tarius-cp-root .tarius-contact-container {
-    gap: 28px;
+    gap: 26px;
   }
 
   .tarius-pp-root .tarius-pp-filter-bar {
@@ -946,12 +988,44 @@ video {
     margin-bottom: 6px;
   }
 
+  .tarius-home .tarius-contact-section {
+    --contact-form-gap: 1.375rem;
+    --contact-field-gap: 0.5rem;
+  }
+
+  .tarius-home .tarius-contact-section .tarius-contact-heading {
+    margin-bottom: var(--contact-form-gap, 1.375rem) !important;
+  }
+
+  .tarius-home .tarius-contact-section .tarius-contact-policy {
+    margin-top: -10px !important;
+    margin-bottom: -10px !important;
+  }
+
   .tarius-home .tarius-contact-section .tarius-contact-subtext {
     margin-bottom: 14px;
   }
 
+  .tarius-home .tarius-contact-section {
+    --contact-form-gap: 1.375rem;
+    --contact-field-gap: 0.5rem;
+  }
+
+  .tarius-home .tarius-contact-section .tarius-contact-heading {
+    margin-bottom: var(--contact-form-gap, 1.375rem) !important;
+  }
+
+  .tarius-home .tarius-contact-section .tarius-contact-policy {
+    margin-top: -10px !important;
+    margin-bottom: -10px !important;
+  }
+
+  .tarius-home .tarius-contact-section .tarius-contact-subtext {
+    display: none !important;
+  }
+
   .tarius-home .tarius-contact-section .tarius-contact-form {
-    gap: 12px;
+    gap: var(--contact-form-gap, 1.875rem);
   }
 
   .tarius-home .tarius-contact-section .tarius-contact-input,
@@ -986,12 +1060,44 @@ video {
     min-height: 460px;
   }
 
+  .tarius-home .tarius-contact-section {
+    --contact-form-gap: 1.375rem;
+    --contact-field-gap: 0.5rem;
+  }
+
+  .tarius-home .tarius-contact-section .tarius-contact-heading {
+    margin-bottom: var(--contact-form-gap, 1.375rem) !important;
+  }
+
+  .tarius-home .tarius-contact-section .tarius-contact-policy {
+    margin-top: -10px !important;
+    margin-bottom: -10px !important;
+  }
+
   .tarius-home .tarius-contact-section .tarius-contact-subtext {
     margin-bottom: 10px;
   }
 
+  .tarius-home .tarius-contact-section {
+    --contact-form-gap: 1.375rem;
+    --contact-field-gap: 0.5rem;
+  }
+
+  .tarius-home .tarius-contact-section .tarius-contact-heading {
+    margin-bottom: var(--contact-form-gap, 1.375rem) !important;
+  }
+
+  .tarius-home .tarius-contact-section .tarius-contact-policy {
+    margin-top: -10px !important;
+    margin-bottom: -10px !important;
+  }
+
+  .tarius-home .tarius-contact-section .tarius-contact-subtext {
+    display: none !important;
+  }
+
   .tarius-home .tarius-contact-section .tarius-contact-form {
-    gap: 10px;
+    gap: var(--contact-form-gap, 1.875rem);
   }
 
   .tarius-home .tarius-contact-section .tarius-contact-input,
@@ -1969,5 +2075,35 @@ li {
 @media (prefers-reduced-motion: reduce) {
   .tarius-confirm-modal {
     animation: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .tarius-sp-root .tarius-sp-card-fill {
+    display: none !important;
+  }
+  .tarius-sp-root .tarius-sp-card:hover .tarius-sp-card-num,
+  .tarius-sp-root .tarius-sp-card:active .tarius-sp-card-num,
+  .tarius-sp-root .tarius-sp-card:focus-visible .tarius-sp-card-num {
+    color: #ef0715 !important;
+  }
+  .tarius-sp-root .tarius-sp-card:hover .tarius-sp-card-title,
+  .tarius-sp-root .tarius-sp-card:active .tarius-sp-card-title,
+  .tarius-sp-root .tarius-sp-card:focus-visible .tarius-sp-card-title {
+    color: #111827 !important;
+  }
+  .tarius-sp-root .tarius-sp-card:hover .tarius-sp-card-desc,
+  .tarius-sp-root .tarius-sp-card:active .tarius-sp-card-desc,
+  .tarius-sp-root .tarius-sp-card:focus-visible .tarius-sp-card-desc {
+    color: #4b5563 !important;
+  }
+  .tarius-sp-root .tarius-sp-card:hover .tarius-sp-card-cta,
+  .tarius-sp-root .tarius-sp-card:active .tarius-sp-card-cta,
+  .tarius-sp-root .tarius-sp-card:focus-visible .tarius-sp-card-cta {
+    color: #111827 !important;
+  }
+  .tarius-sp-root .tarius-sp-card:hover .tarius-sp-card-arrow,
+  .tarius-sp-root .tarius-sp-card:hover .tarius-sp-card-media img {
+    transform: none !important;
   }
 }

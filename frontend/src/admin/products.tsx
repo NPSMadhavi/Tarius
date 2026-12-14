@@ -62,7 +62,7 @@ const MANAGE_CATEGORIES_OPTION = '__manage_categories__';
 
 const emptySpecTable = (): ProductSpecTable => ({
   tableTitle: '',
-  tableHeading: 'Models & technical data',
+  tableHeading: '',
   columns: ['Model', 'Specification'],
   rows: [['', '']],
   notes: '',
@@ -84,6 +84,12 @@ export const ProductsModule: React.FC<ProductsModuleProps> = ({
 }) => {
   const [mode, setMode] = useState<'list' | 'form' | 'preview'>('list');
   const [editingId, setEditingId] = useState<number | null>(null);
+
+  useEffect(() => {
+    const mainEl = document.querySelector('main');
+    if (mainEl) mainEl.scrollTop = 0;
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [mode]);
 
   // Product Information
   const [name, setName] = useState('');
@@ -196,7 +202,7 @@ export const ProductsModule: React.FC<ProductsModuleProps> = ({
         sectionHeading: p.spec_section.sectionHeading ?? 'Specifications',
         tables: [
           {
-            tableHeading: p.spec_section.tableHeading ?? 'Models & technical data',
+            tableHeading: p.spec_section.tableHeading ?? '',
             columns: p.spec_section.columns.length > 0 ? p.spec_section.columns : ['Model', 'Specification'],
             rows: Array.isArray(p.spec_section.rows) ? p.spec_section.rows : [],
             notes: p.spec_section.notes ?? '',
@@ -826,9 +832,11 @@ export const ProductsModule: React.FC<ProductsModuleProps> = ({
               </span>
               {cleanedTables.map((tbl, ti) => (
                 <div key={ti} style={{ marginTop: ti === 0 ? 8 : 28 }}>
-                  <h2 style={{ margin: '0 0 18px', fontSize: 24, fontWeight: 500 }}>
-                    {tbl.tableHeading || 'Models & technical data'}
-                  </h2>
+                  {(ti === 0 ? (tbl.tableHeading || 'Models & technical data') : tbl.tableHeading) && (
+                    <h2 style={{ margin: '0 0 18px', fontSize: 24, fontWeight: 500 }}>
+                      {ti === 0 ? (tbl.tableHeading || 'Models & technical data') : tbl.tableHeading}
+                    </h2>
+                  )}
                   <div style={{ overflowX: 'auto', borderRadius: 10, border: '1px solid #e5e7eb' }}>
                     <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13.5, textAlign: 'left' }}>
                       <thead style={{ background: '#f6f5f4', fontSize: 11.5, textTransform: 'uppercase', color: '#6b7280' }}>
