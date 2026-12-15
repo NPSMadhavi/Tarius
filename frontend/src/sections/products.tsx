@@ -319,11 +319,11 @@ export const Products: React.FC = () => {
             font-size: 16px;
           }
           .tarius-coverflow-stage {
-            height: 340px;
+            height: 290px;
           }
           .tarius-coverflow-card {
-            width: 300px;
-            height: 300px;
+            width: 220px;
+            height: 220px;
           }
         }
 
@@ -377,9 +377,7 @@ export const Products: React.FC = () => {
               }`}
             >
               We offer a wide range of semiconductor and solar equipment,
-              specialized systems, spare parts, and consumables.
-              <br />
-              Each is designed to deliver reliable performance and support
+              specialized systems, spare parts, and consumables. Each is designed to deliver reliable performance and support
               efficient manufacturing.
             </p>
           </div>
@@ -404,19 +402,23 @@ export const Products: React.FC = () => {
                   const lead = Math.min(a, 1);
                   const dpr = window.devicePixelRatio || 1;
                   const vw = window.innerWidth;
+                  const isMobile = vw <= 768;
                   // At 150% scale viewport is ~683px — scale everything to fit
                   const scaleFactor = dpr >= 1.4
                     ? Math.min(0.54, (vw / 1024) * 0.54)
                     : dpr >= 1.2 ? 0.72 : 1;
                   const cs = 380 * scaleFactor;
                   const gap = 155 * scaleFactor;
-                  const x = sg * (lead * cs * 0.78 + Math.max(0, a - 1) * gap);
+                  const x = isMobile
+                    ? sg * lead * 200
+                    : sg * (lead * cs * 0.78 + Math.max(0, a - 1) * gap);
                   const z = -lead * 150 - Math.max(0, a - 1) * 60;
+                  const rotateY = -sg * lead * 38;
                   const isCenter = offset === 0;
                   const isHovered = isCenter && hoveredIndex === index;
-                  const scale = (1 + (1 - lead) * 0.08) * (isHovered ? 1.06 : 1) * (dpr >= 1.4 ? 1.15 : 1);
+                  const scale = (1 + (1 - lead) * 0.08) * (isHovered ? 1.06 : 1) * (!isMobile && dpr >= 1.4 ? 1.15 : 1);
                   const zIndex = isHovered ? 120 : 100 - Math.round(a * 10);
-                  const opacity = a > 4.2 ? 0 : 1;
+                  const opacity = isMobile ? (a > 1.5 ? 0 : 1) : (a > 4.2 ? 0 : 1);
 
                   return (
                     <div
@@ -432,7 +434,7 @@ export const Products: React.FC = () => {
                       onMouseEnter={() => setHoveredIndex(index)}
                       onMouseLeave={() => setHoveredIndex(null)}
                       style={{
-                        transform: `translateX(${x}px) translateZ(${z}px) rotateY(${-sg * lead * 38}deg) scale(${scale})`,
+                        transform: `translateX(${x}px) translateZ(${z}px) rotateY(${rotateY}deg) scale(${scale})`,
                         zIndex,
                         opacity,
                         backfaceVisibility: 'hidden',

@@ -224,12 +224,12 @@ export const About: React.FC<AboutProps> = ({ onLearnMoreClick }) => {
           }
         }
 
-        @media (max-width: 640px) {
+        @media (max-width: 768px) {
           .tarius-about-section {
             padding: 40px 20px 64px;
           }
           .tarius-about-statement {
-            font-size: 1.2rem;
+            font-size: 1.15rem !important;
             margin-bottom: 28px;
           }
         }

@@ -739,6 +739,7 @@ export const Contact: React.FC<{ hideHeader?: boolean }> = ({ hideHeader = false
         }
 
         .tarius-contact-success-icon-ring {
+          position: relative;
           width: 72px;
           height: 72px;
           margin: 0 auto 24px;
@@ -749,6 +750,32 @@ export const Contact: React.FC<{ hideHeader?: boolean }> = ({ hideHeader = false
           align-items: center;
           justify-content: center;
           animation: tariusSuccessPop 550ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
+        }
+
+        .tarius-contact-success-icon-ring::before,
+        .tarius-contact-success-icon-ring::after {
+          content: '';
+          position: absolute;
+          inset: -2px;
+          border-radius: 50%;
+          border: 2px solid rgba(239, 7, 21, 0.45);
+          pointer-events: none;
+          animation: tariusSuccessRipple 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+        }
+
+        .tarius-contact-success-icon-ring::after {
+          animation-delay: 1.1s;
+        }
+
+        @keyframes tariusSuccessRipple {
+          0% {
+            transform: scale(1);
+            opacity: 0.7;
+          }
+          100% {
+            transform: scale(1.75);
+            opacity: 0;
+          }
         }
 
         .tarius-contact-success-icon-inner {
@@ -937,6 +964,17 @@ export const Contact: React.FC<{ hideHeader?: boolean }> = ({ hideHeader = false
           }
           .tarius-contact-heading {
             font-size: 22px;
+          }
+          .tarius-contact-field {
+            gap: 8px;
+          }
+          .tarius-contact-form,
+          .tarius-contact-row {
+            gap: 22px;
+          }
+          .tarius-contact-success-card {
+            min-height: auto !important;
+            padding: 38px 26px !important;
           }
         }
       `}</style>
@@ -1150,11 +1188,10 @@ export const Contact: React.FC<{ hideHeader?: boolean }> = ({ hideHeader = false
                 <h3 style={{ margin: '0 0 12px', fontSize: 28, fontWeight: 600, color: '#111827' }}>
                   Enquiry sent
                 </h3>
-                <p style={{ margin: '0 auto 22px', maxWidth: 400, fontSize: 15, lineHeight: 1.6, color: '#4b5563' }}>
-                  Thank you, {submittedInfo.name}. Your enquiry is with the Tarius team and an engineer will reply to{' '}
-                  <strong style={{ color: '#111827', fontWeight: 600 }}>{submittedInfo.email}</strong>.
+                <p style={{ margin: '0 auto 22px', maxWidth: 460, fontSize: 15, lineHeight: 1.6, color: '#4b5563' }}>
+                  Thank you for contacting Tarius Technology. We have successfully received your enquiry, and our team will get in touch with you within 2 business days.
                 </p>
-                <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 10, marginBottom: 28 }}>
+                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10, marginBottom: 28 }}>
                   {submittedInfo.company && (
                     <span style={{ background: '#f3f4f6', color: '#374151', fontSize: 13, fontWeight: 500, padding: '6px 14px', borderRadius: 9999 }}>
                       {submittedInfo.company}

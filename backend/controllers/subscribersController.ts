@@ -1,7 +1,7 @@
 import type { Request, Response } from "express";
 import { pool } from "../config/db.js";
 import { verifyRecaptchaToken } from "../utils/recaptcha.js";
-import { sendNewsletterSubscriptionAck } from "../utils/emailService.js";
+import { sendAdminSubscriberNotification, sendNewsletterSubscriptionAck } from "../utils/emailService.js";
 
 export async function getSubscribers(_req: Request, res: Response) {
   try {
@@ -38,7 +38,12 @@ export async function createSubscriber(req: Request, res: Response) {
           "UPDATE subscribers SET status = 'subscribed', created_at = NOW() WHERE email = $1 RETURNING *",
           [email]
         );
-        void sendNewsletterSubscriptionAck({ email }).catch(() => {});
+        void sendNewsletterSubscriptionAck({ email }).catch((err) => {
+          console.error("[subscribers] Failed to send subscription acknowledgement email:", err);
+        });
+        void sendAdminSubscriberNotification({ email }).catch((err) => {
+          console.error("[subscribers] Failed to send admin subscriber notification email:", err);
+        });
         res.status(201).json({ success: true, data: rows[0] });
         return;
       }
@@ -53,7 +58,12 @@ export async function createSubscriber(req: Request, res: Response) {
       "INSERT INTO subscribers (email, status) VALUES ($1, 'subscribed') RETURNING *",
       [email]
     );
-    void sendNewsletterSubscriptionAck({ email }).catch(() => {});
+    void sendNewsletterSubscriptionAck({ email }).catch((err) => {
+      console.error("[subscribers] Failed to send subscription acknowledgement email:", err);
+    });
+    void sendAdminSubscriberNotification({ email }).catch((err) => {
+      console.error("[subscribers] Failed to send admin subscriber notification email:", err);
+    });
     res.status(201).json({ success: true, data: rows[0] });
   } catch (error) {
     res.status(500).json({

@@ -4,7 +4,7 @@ import path from "path";
 import mammoth from "mammoth";
 import { pool } from "../config/db.js";
 import { verifyRecaptchaToken } from "../utils/recaptcha.js";
-import { sendContactEnquiryAck } from "../utils/emailService.js";
+import { sendAdminContactNotification, sendContactEnquiryAck } from "../utils/emailService.js";
 
 const MAX_ATTACHMENT_BYTES = 10 * 1024 * 1024;
 const ATTACHMENT_MIME_TYPES: Record<string, string> = {
@@ -164,7 +164,22 @@ export async function createInquiry(req: Request, res: Response) {
     }
     await client.query("COMMIT");
     transactionStarted = false;
-    void sendContactEnquiryAck({ name, email, company, phone, message }).catch(() => {});
+    void sendContactEnquiryAck({ name, email, company, phone, message }).catch((err) => {
+      console.error("[inquiries] Failed to send contact enquiry acknowledgement email:", err);
+    });
+    void sendAdminContactNotification({
+      inquiryId: inquiry.id,
+      name,
+      email,
+      company,
+      phone,
+      message,
+      attachmentName,
+      attachmentBuffer: uploadedFile?.buffer || null,
+      attachmentMimeType,
+    }).catch((err) => {
+      console.error("[inquiries] Failed to send admin contact notification email:", err);
+    });
     res.status(201).json({ success: true, data: inquiry });
   } catch (error) {
     if (client && transactionStarted) {

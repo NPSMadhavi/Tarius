@@ -366,6 +366,51 @@ export const Navbar: React.FC<NavbarProps> = ({
             height: 14px;
           }
 
+          .tarius-mobile-toggle {
+            width: 38px;
+            height: 38px;
+            border-radius: 9999px;
+            border: 1px solid #d1d5db;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            background: transparent;
+            cursor: pointer;
+          }
+
+          .tarius-hamburger {
+            width: 18px;
+            height: 14px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+          }
+
+          .tarius-hamburger-line {
+            display: block;
+            width: 100%;
+            height: 2px;
+            background-color: currentColor;
+            border-radius: 9999px;
+            transform-origin: center;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+          }
+
+          .tarius-mobile-toggle.open .tarius-hamburger-line:nth-child(1) {
+            transform: translateY(6px) rotate(45deg);
+          }
+
+          .tarius-mobile-toggle.open .tarius-hamburger-line:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(0);
+          }
+
+          .tarius-mobile-toggle.open .tarius-hamburger-line:nth-child(3) {
+            transform: translateY(-6px) rotate(-45deg);
+          }
+
           .tarius-mobile-dropdown {
             display: flex;
             flex-direction: column;
@@ -383,14 +428,26 @@ export const Navbar: React.FC<NavbarProps> = ({
             border: 1px solid rgba(220, 224, 230, 0.9);
             gap: 12px;
             z-index: 1001;
+            opacity: 0;
+            transform: translateY(-12px) scaleY(0.95);
+            transform-origin: top center;
+            pointer-events: none;
+            visibility: hidden;
+            transition: opacity 0.25s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.28s;
+          }
+
+          .tarius-mobile-dropdown.open {
+            opacity: 1;
+            transform: translateY(0) scaleY(1);
+            pointer-events: auto;
+            visibility: visible;
           }
 
           .tarius-mobile-dropdown a {
             font-family: 'Inter', sans-serif;
             font-size: 14px;
-            font-weight: 700;
-            text-transform: uppercase;
-            color: #4b5563;
+            font-weight: 500;
+            color: #1a1a1a;
             text-decoration: none;
             padding: 8px 12px;
             border-radius: 8px;
@@ -398,7 +455,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           }
 
           .tarius-mobile-dropdown a.active {
-            color: #e50914;
+            color: #ef0715;
             background: rgba(229, 9, 20, 0.08);
           }
         }
@@ -470,40 +527,26 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           {/* MOBILE MENU TOGGLE BUTTON */}
           <button
-            className="tarius-mobile-toggle"
+            className={`tarius-mobile-toggle${mobileMenuOpen ? ' open' : ''}`}
             type="button"
             aria-label={mobileMenuOpen ? 'Close Menu' : 'Open Menu'}
+            aria-expanded={mobileMenuOpen}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           >
-            <svg
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              {mobileMenuOpen ? (
-                <>
-                  <line x1="18" y1="6" x2="6" y2="18" />
-                  <line x1="6" y1="6" x2="18" y2="18" />
-                </>
-              ) : (
-                <>
-                  <line x1="3" y1="12" x2="21" y2="12" />
-                  <line x1="3" y1="6" x2="21" y2="6" />
-                  <line x1="3" y1="18" x2="21" y2="18" />
-                </>
-              )}
-            </svg>
+            <span className="tarius-hamburger" aria-hidden="true">
+              <span className="tarius-hamburger-line" />
+              <span className="tarius-hamburger-line" />
+              <span className="tarius-hamburger-line" />
+            </span>
           </button>
         </nav>
 
         {/* MOBILE DROPDOWN */}
-        {mobileMenuOpen && (
-          <div className="tarius-mobile-dropdown" role="menu">
+        <div
+          className={`tarius-mobile-dropdown${mobileMenuOpen ? ' open' : ''}`}
+          role="menu"
+          aria-hidden={!mobileMenuOpen}
+        >
             {defaultNavItems.map((item) => (
               <a
                 key={item.label}
@@ -532,7 +575,6 @@ export const Navbar: React.FC<NavbarProps> = ({
               Get in touch →
             </a>
           </div>
-        )}
       </header>
     </>
   );

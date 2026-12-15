@@ -223,7 +223,7 @@ export default function ProductDetailView({
     if (galleryImages.length <= 1) return;
     const timer = window.setInterval(() => {
       setDetailImgIdx((prev) => (prev + 1) % galleryImages.length);
-    }, 2000);
+    }, 4000);
     return () => window.clearInterval(timer);
   }, [galleryImages.length]);
 
@@ -753,6 +753,7 @@ export default function ProductDetailView({
                     return;
                   }
                   onBack();
+                  window.scrollTo(0, 0);
                 }}
                 style={{
                   padding: '10px 18px',

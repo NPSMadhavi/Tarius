@@ -130,8 +130,8 @@ const PrivacyPolicyPage: React.FC = () => {
               <strong>DPO Email:</strong> [Official DPO email address]
               <br />
               <strong>Website:</strong>{' '}
-              <a href="https://tariustechnology.com/" target="_blank" rel="noreferrer" style={{ color: '#E10600' }}>
-                https://tariustechnology.com/
+              <a href="https://tarius.netopsys.in/" target="_blank" rel="noreferrer" style={{ color: '#E10600' }}>
+                https://tarius.netopsys.in/
               </a>
             </p>
           </Section>

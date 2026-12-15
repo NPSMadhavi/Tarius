@@ -635,7 +635,6 @@ video {
   }
 
   .tarius-home .tarius-about-statement {
-    font-size: clamp(24px, 2.6vw, 38px);
     line-height: 1.35;
   }
 
@@ -2105,5 +2104,187 @@ li {
   .tarius-sp-root .tarius-sp-card:hover .tarius-sp-card-arrow,
   .tarius-sp-root .tarius-sp-card:hover .tarius-sp-card-media img {
     transform: none !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .tarius-home h1,
+  .tarius-ap-hero-title,
+  .tarius-sp-hero-title,
+  .tarius-pp-hero-title,
+  .tarius-cp-hero-title {
+    font-size: clamp(24px, 6.5vw, 30px) !important;
+  }
+
+  .tarius-home h2,
+  .tarius-contact-heading,
+  .tarius-services-title,
+  .tarius-ap-section-title,
+  .tarius-sp-card-title,
+  .tarius-pp-card-title,
+  .tarius-service-title {
+    font-size: clamp(19px, 5vw, 24px) !important;
+  }
+
+  .tarius-home h3,
+  .tarius-ap-card-title {
+    font-size: 16px !important;
+  }
+
+  .tarius-home p:not(.tarius-about-statement),
+  .tarius-contact-subtext,
+  .tarius-services-subtitle,
+  .tarius-service-desc,
+  .tarius-ap-body,
+  .tarius-ap-hero-sub,
+  .tarius-sp-hero-sub,
+  .tarius-pp-hero-sub,
+  .tarius-sp-card-desc,
+  .tarius-pp-card-desc,
+  .tarius-ap-card-desc,
+  .tarius-ap-what-card p,
+  .tarius-footer p,
+  .tarius-footer a,
+  .tarius-footer li {
+    font-size: 13.5px !important;
+  }
+
+  .tarius-home button,
+  .tarius-home a[class*="btn"],
+  .tarius-home a[class*="cta"],
+  .tarius-contact-submit,
+  .tarius-ap-cta-btn,
+  .tarius-sp-card-cta,
+  .tarius-pp-card-btn {
+    font-size: 13.5px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  body button,
+  body a[class*="btn"],
+  body a[class*="cta"],
+  body .tarius-contact-submit,
+  body .tarius-about-cta,
+  body .tarius-about-btn,
+  body .tarius-hero-cta {
+    font-size: 13px !important;
+  }
+  body a[class*="btn"],
+  body a[class*="cta"],
+  body .tarius-contact-submit,
+  body .tarius-about-cta,
+  body .tarius-about-btn,
+  body .tarius-hero-cta,
+  body button[type="submit"] {
+    height: 46px !important;
+    min-height: 46px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  body .tarius-hero-btn-primary,
+  body .tarius-hero-btn-secondary {
+    font-weight: 400 !important;
+  }
+  body .tarius-coverflow-stage {
+    height: 290px !important;
+  }
+  body .tarius-coverflow-card {
+    width: 250px !important;
+    height: 250px !important;
+  }
+  body .tarius-pp-tabs,
+  #catalog .tarius-pp-tabs {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    white-space: nowrap !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  body .tarius-pp-tabs::-webkit-scrollbar,
+  #catalog .tarius-pp-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  body .tarius-pp-tab,
+  #catalog .tarius-pp-tab {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+  }
+  body .tarius-cp-eyebrow,
+  body .tarius-about-eyebrow,
+  body .tarius-about-eyebrow-text,
+  body .tarius-contact-eyebrow,
+  body .tarius-contact-eyebrow-text,
+  body .tarius-products-eyebrow,
+  body .tarius-products-eyebrow-text,
+  body .tarius-services-eyebrow,
+  body .tarius-services-eyebrow-text,
+  body .tarius-ap-eyebrow,
+  body .tarius-pp-eyebrow,
+  body .tarius-pp-root .tarius-pp-eyebrow,
+  body .tarius-sp-eyebrow {
+    font-size: 12px !important;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1024px), (min-width: 768px) and (max-width: 1440px) and (pointer: coarse) {
+  html {
+    font-size: 19px !important;
+  }
+
+  body,
+  body li,
+  body label,
+  body input,
+  body textarea,
+  body select,
+  body a:not([class*="btn"]):not([class*="cta"]) {
+    font-size: 18px !important;
+  }
+
+  body h1,
+  body .tarius-hero-title {
+    font-size: 56px !important;
+  }
+
+  body h2,
+  body .tarius-services-title,
+  body .tarius-products-title,
+  body .tarius-contact-heading,
+  body .tarius-ap-section-title {
+    font-size: 44px !important;
+  }
+
+  body h3,
+  body .tarius-service-title,
+  body .tarius-ap-card-title,
+  body .tarius-pp-card-title {
+    font-size: 24px !important;
+  }
+
+  body p:not(.tarius-about-statement),
+  body .tarius-contact-subtext,
+  body .tarius-services-subtitle,
+  body .tarius-service-desc,
+  body .tarius-ap-body,
+  body .tarius-ap-hero-sub,
+  body .tarius-sp-hero-sub,
+  body .tarius-pp-hero-sub,
+  body .tarius-sp-card-desc,
+  body .tarius-pp-card-desc,
+  body .tarius-ap-card-desc,
+  body .tarius-ap-what-card p,
+  body .tarius-hero-subtitle,
+  body .tarius-products-subtitle {
+    font-size: 21px !important;
+  }
+
+  body button,
+  body a[class*="btn"],
+  body a[class*="cta"] {
+    font-size: 18px !important;
   }
 }

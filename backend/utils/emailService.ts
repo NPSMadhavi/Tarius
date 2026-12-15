@@ -52,6 +52,11 @@ function getBackendUrl(): string {
   return (process.env.BACKEND_URL || "http://localhost:5000").replace(/\/+$/, "");
 }
 
+function getNotificationRecipient(): string | null {
+  const recipient = (process.env.NOTIFICATION_EMAIL || "").trim();
+  return recipient || null;
+}
+
 function escapeHtml(input: string): string {
   return String(input || "")
     .replace(/&/g, "&amp;")
@@ -118,6 +123,11 @@ async function sendHtmlEmail(params: {
   subject: string;
   html: string;
   emailType: "contact_enquiry" | "newsletter_subscription";
+  attachments?: Array<{
+    filename: string;
+    content: Buffer;
+    contentType?: string;
+  }>;
 }) {
   const transporter = createTransporter();
   if (!transporter) {
@@ -161,7 +171,7 @@ async function sendHtmlEmail(params: {
       to: params.to,
       subject: params.subject,
       html: params.html,
-      attachments: logoAttachment,
+      attachments: [...logoAttachment, ...(params.attachments || [])],
     });
     await logEmailDelivery({
       recipient: params.to,
@@ -380,6 +390,124 @@ export async function sendNewsletterSubscriptionAck(params: { email: string }) {
     to: params.email,
     subject,
     html: wrapEmailLayout(subject, bodyHtml, footerExtraHtml),
+    emailType: "newsletter_subscription",
+  });
+}
+
+export async function sendAdminContactNotification(params: {
+  inquiryId?: number;
+  name: string;
+  email: string;
+  company?: string | null;
+  phone?: string | null;
+  message: string;
+  attachmentName?: string | null;
+  attachmentBuffer?: Buffer | null;
+  attachmentMimeType?: string | null;
+}) {
+  const recipient = getNotificationRecipient();
+  if (!recipient) {
+    console.warn("[emailService] NOTIFICATION_EMAIL is not configured; skipping admin contact notification.");
+    return;
+  }
+
+  const websiteUrl = getWebsiteUrl();
+  const adminPortalUrl = `${websiteUrl}/admin`;
+  const subject = `New Contact Enquiry from ${params.name}`;
+  const bodyHtml = `
+    <div class="email-brand-text" style="font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:${BRAND_RED};margin-bottom:8px;">
+      Admin Notification
+    </div>
+    <h1 class="email-heading" style="margin:0 0 12px;font-size:22px;font-weight:600;color:#111827;">New Contact Form Submission</h1>
+    <p class="email-text" style="margin:0 0 18px;font-size:14.5px;line-height:1.65;color:#374151;">
+      A new enquiry has been submitted through the Tarius Technology website.
+    </p>
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" class="email-panel" bgcolor="#f9fafb" style="background-color:#f9fafb;border:1px solid #e5e7eb;border-radius:10px;margin:0 0 20px;">
+      <tr>
+        <td class="email-text" style="padding:16px 18px;font-size:13.5px;line-height:1.6;color:#374151;">
+          <div class="email-panel-title" style="font-weight:600;color:#111827;margin-bottom:8px;">Customer Details</div>
+          ${params.inquiryId ? `<div><strong>Enquiry ID:</strong> #${params.inquiryId}</div>` : ""}
+          <div><strong>Name:</strong> ${escapeHtml(params.name)}</div>
+          <div><strong>Company:</strong> ${escapeHtml(params.company || "—")}</div>
+          <div><strong>Phone:</strong> ${escapeHtml(params.phone || "—")}</div>
+          <div><strong>Email:</strong> <a href="mailto:${escapeHtml(params.email)}" class="email-link" style="color:${BRAND_RED};text-decoration:none;">${escapeHtml(params.email)}</a></div>
+          ${params.attachmentName ? `<div><strong>Attachment:</strong> ${escapeHtml(params.attachmentName)}</div>` : ""}
+          <div style="margin-top:8px;"><strong>Message:</strong><br />${escapeHtml(params.message).replace(/\n/g, "<br />")}</div>
+        </td>
+      </tr>
+    </table>
+    <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 8px;">
+      <tr>
+        <td class="email-button" bgcolor="${BRAND_RED}" style="background-color:${BRAND_RED};border-radius:999px;">
+          <a href="${adminPortalUrl}" target="_blank" class="email-button-link" style="display:inline-block;padding:11px 22px;font-size:14px;font-weight:600;color:#ffffff;text-decoration:none;">
+            View in Admin Portal
+          </a>
+        </td>
+      </tr>
+    </table>
+  `;
+
+  const attachments =
+    params.attachmentName && params.attachmentBuffer
+      ? [
+          {
+            filename: params.attachmentName,
+            content: params.attachmentBuffer,
+            contentType: params.attachmentMimeType || undefined,
+          },
+        ]
+      : undefined;
+
+  await sendHtmlEmail({
+    to: recipient,
+    subject,
+    html: wrapEmailLayout(subject, bodyHtml),
+    emailType: "contact_enquiry",
+    attachments,
+  });
+}
+
+export async function sendAdminSubscriberNotification(params: { email: string }) {
+  const recipient = getNotificationRecipient();
+  if (!recipient) {
+    console.warn("[emailService] NOTIFICATION_EMAIL is not configured; skipping admin subscriber notification.");
+    return;
+  }
+
+  const websiteUrl = getWebsiteUrl();
+  const adminPortalUrl = `${websiteUrl}/admin`;
+  const subject = `New Newsletter Subscriber: ${params.email}`;
+  const bodyHtml = `
+    <div class="email-brand-text" style="font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:${BRAND_RED};margin-bottom:8px;">
+      Admin Notification
+    </div>
+    <h1 class="email-heading" style="margin:0 0 12px;font-size:22px;font-weight:600;color:#111827;">New Newsletter Subscription</h1>
+    <p class="email-text" style="margin:0 0 18px;font-size:14.5px;line-height:1.65;color:#374151;">
+      A new user has subscribed to Tarius Technology updates.
+    </p>
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" class="email-panel" bgcolor="#f9fafb" style="background-color:#f9fafb;border:1px solid #e5e7eb;border-radius:10px;margin:0 0 20px;">
+      <tr>
+        <td class="email-text" style="padding:16px 18px;font-size:13.5px;line-height:1.6;color:#374151;">
+          <div class="email-panel-title" style="font-weight:600;color:#111827;margin-bottom:8px;">Subscriber Details</div>
+          <div><strong>Email:</strong> <a href="mailto:${escapeHtml(params.email)}" class="email-link" style="color:${BRAND_RED};text-decoration:none;">${escapeHtml(params.email)}</a></div>
+        </td>
+      </tr>
+    </table>
+    <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 8px;">
+      <tr>
+        <td class="email-button" bgcolor="${BRAND_RED}" style="background-color:${BRAND_RED};border-radius:999px;">
+          <a href="${adminPortalUrl}" target="_blank" class="email-button-link" style="display:inline-block;padding:11px 22px;font-size:14px;font-weight:600;color:#ffffff;text-decoration:none;">
+            View in Admin Portal
+          </a>
+        </td>
+      </tr>
+    </table>
+  `;
+
+  await sendHtmlEmail({
+    to: recipient,
+    subject,
+    html: wrapEmailLayout(subject, bodyHtml),
     emailType: "newsletter_subscription",
   });
 }

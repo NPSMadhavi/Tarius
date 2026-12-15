@@ -909,6 +909,24 @@ export default function ProductsPage() {
 }
 }
         }
+
+        @media (max-width: 768px) {
+          #catalog .tarius-pp-tabs {
+            display: flex;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            white-space: nowrap;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+          }
+          #catalog .tarius-pp-tabs::-webkit-scrollbar {
+            display: none;
+          }
+          #catalog .tarius-pp-tab {
+            flex: 0 0 auto;
+            white-space: nowrap;
+          }
+        }
       `}</style>
 
       <Navbar activeTab="Products" />

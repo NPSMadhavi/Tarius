@@ -158,7 +158,7 @@ function PromiseMeters() {
           style={{
             position: 'relative',
             marginTop: '44px',
-            minHeight: '145px',
+            minHeight: '210px',
             overflow: 'hidden',
           }}
         >
@@ -358,6 +358,27 @@ export default function AboutPage() {
   }, []);
 
   useEffect(() => {
+    if (window.innerWidth > 768) return;
+    const grid = whatCardsRef.current;
+    if (!grid) return;
+    const cards = Array.from(grid.querySelectorAll('.tarius-ap-what-card'));
+    if (!cards.length) return;
+    const cardObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('mobile-card-visible');
+            cardObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+    cards.forEach((card) => cardObserver.observe(card));
+    return () => cardObserver.disconnect();
+  }, []);
+
+  useEffect(() => {
     const el = ctaRef.current;
     if (!el) return;
     const observer = new IntersectionObserver(
@@ -371,6 +392,27 @@ export default function AboutPage() {
     );
     observer.observe(el);
     return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (window.innerWidth > 768) return;
+    const grid = whatCardsRef.current;
+    if (!grid) return;
+    const cards = Array.from(grid.querySelectorAll('.tarius-ap-what-card'));
+    if (!cards.length) return;
+    const cardObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('mobile-card-visible');
+            cardObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+    cards.forEach((card) => cardObserver.observe(card));
+    return () => cardObserver.disconnect();
   }, []);
 
   useEffect(() => {
@@ -390,6 +432,27 @@ export default function AboutPage() {
   }, []);
 
   useEffect(() => {
+    if (window.innerWidth > 768) return;
+    const grid = whatCardsRef.current;
+    if (!grid) return;
+    const cards = Array.from(grid.querySelectorAll('.tarius-ap-what-card'));
+    if (!cards.length) return;
+    const cardObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('mobile-card-visible');
+            cardObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+    cards.forEach((card) => cardObserver.observe(card));
+    return () => cardObserver.disconnect();
+  }, []);
+
+  useEffect(() => {
     const el = whatRef.current;
     if (!el) return;
     const observer = new IntersectionObserver(
@@ -403,6 +466,27 @@ export default function AboutPage() {
     );
     observer.observe(el);
     return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (window.innerWidth > 768) return;
+    const grid = whatCardsRef.current;
+    if (!grid) return;
+    const cards = Array.from(grid.querySelectorAll('.tarius-ap-what-card'));
+    if (!cards.length) return;
+    const cardObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('mobile-card-visible');
+            cardObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+    cards.forEach((card) => cardObserver.observe(card));
+    return () => cardObserver.disconnect();
   }, []);
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -989,6 +1073,38 @@ export default function AboutPage() {
           .tarius-ap-what-grid {
             grid-template-columns: 1fr;
           }
+          @media (max-width: 768px) {
+            .tarius-ap-what-grid > .tarius-ap-what-card,
+            .tarius-ap-what-grid.visible > .tarius-ap-what-card {
+              animation: none !important;
+              opacity: 0;
+              transform: translateY(32px);
+              transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            }
+            .tarius-ap-what-grid > .tarius-ap-what-card.mobile-card-visible,
+            .tarius-ap-what-grid.visible > .tarius-ap-what-card.mobile-card-visible {
+              opacity: 1;
+              transform: translateY(0);
+            }
+            .tarius-ap-what-card:active::before {
+              transform: scaleY(1);
+            }
+            .tarius-ap-what-card:active {
+              transform: translateY(-4px);
+              box-shadow: 0 20px 44px -18px rgba(15, 23, 42, 0.14);
+            }
+            .tarius-ap-what-card:active .tarius-ap-what-icon {
+              background-color: #ef0715;
+              color: #ffffff;
+              transform: scale(1.06);
+            }
+          }
+          .tarius-ap-who-grid {
+            gap: 26px;
+          }
+          .tarius-ap-who-paras {
+            padding-top: 0;
+          }
           .tarius-ap-meter-row {
             grid-template-columns: 1fr auto;
             gap: 14px 16px;
@@ -1009,17 +1125,17 @@ export default function AboutPage() {
             margin-top: 12px !important;
           }
           .tarius-ap-promise-grid {
-            gap: 8px !important;
+            gap: 28px !important;
           }
           .tarius-ap-promise-stage {
-            min-height: 210px !important;
-            margin-top: 12px !important;
+            min-height: 195px !important;
+            margin-top: 32px !important;
           }
           .tarius-ap-promise-stage > div {
             gap: 10px !important;
           }
           .tarius-ap-promise-stage p {
-            margin-top: 12px !important;
+            margin-top: 8px !important;
           }
           .tarius-ap-promise-progress {
             margin-top: 2px !important;
