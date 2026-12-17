@@ -80,6 +80,7 @@ const PROMISE_SLIDES = [
 function PromiseMeters() {
   const trackRef = useRef<HTMLDivElement | null>(null);
   const [progress, setProgress] = useState(0);
+  const progressRef = useRef(0);
 
   useEffect(() => {
     let rafId = 0;
@@ -94,6 +95,7 @@ function PromiseMeters() {
     };
 
     const onScroll = () => {
+      if (window.innerWidth >= 900 && window.innerWidth <= 1440 && window.devicePixelRatio >= 1.9) return;
       cancelAnimationFrame(rafId);
       rafId = requestAnimationFrame(updateProgress);
     };
@@ -108,12 +110,62 @@ function PromiseMeters() {
     };
   }, []);
 
+  useEffect(() => {
+    let touchStartY = 0;
+    const advanceProgress = (delta: number, e: Event) => {
+      if (window.innerWidth < 900 || window.innerWidth > 1440 || window.devicePixelRatio < 1.9) return;
+      const el = trackRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.top > 160 || rect.bottom < 200) return;
+      const cur = progressRef.current;
+      if ((delta > 0 && cur < 1) || (delta < 0 && cur > 0)) {
+        e.preventDefault();
+        if (rect.top < 70 || (cur > 0 && cur < 1 && Math.abs(rect.top - 72) > 2)) {
+          window.scrollTo({ top: window.scrollY + rect.top - 72, behavior: 'instant' as ScrollBehavior });
+        }
+        const next = Math.min(1, Math.max(0, cur + delta));
+        progressRef.current = next;
+        setProgress(next);
+      }
+    };
+    const onWheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaY) < 4) return;
+      const stepDelta = Math.sign(e.deltaY) * Math.min(0.08, Math.max(0.03, Math.abs(e.deltaY) / 1800));
+      advanceProgress(stepDelta, e);
+    };
+    const onTouchStart = (e: TouchEvent) => {
+      if (e.touches[0]) touchStartY = e.touches[0].clientY;
+    };
+    const onTouchMove = (e: TouchEvent) => {
+      if (!e.touches[0]) return;
+      const dy = touchStartY - e.touches[0].clientY;
+      if (Math.abs(dy) < 6) return;
+      touchStartY = e.touches[0].clientY;
+      advanceProgress(dy / 900, e);
+    };
+    window.addEventListener('wheel', onWheel, { passive: false });
+    window.addEventListener('touchstart', onTouchStart, { passive: true });
+    window.addEventListener('touchmove', onTouchMove, { passive: false });
+    return () => {
+      window.removeEventListener('wheel', onWheel);
+      window.removeEventListener('touchstart', onTouchStart);
+      window.removeEventListener('touchmove', onTouchMove);
+    };
+  }, []);
+
   const scaled = progress * PROMISE_SLIDES.length;
   const active = progress >= 1 ? PROMISE_SLIDES.length - 1 : Math.min(PROMISE_SLIDES.length - 1, Math.floor(scaled));
   const elapsed = progress >= 1 ? 1 : scaled - active;
   const current = PROMISE_SLIDES[active];
 
   const scrollToSlide = (idx: number) => {
+    if (window.innerWidth >= 900 && window.innerWidth <= 1440) {
+      const next = idx / PROMISE_SLIDES.length + 0.02;
+      progressRef.current = next;
+      setProgress(next);
+      return;
+    }
     const el = trackRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
@@ -123,7 +175,7 @@ function PromiseMeters() {
   };
 
   return (
-    <div ref={trackRef} style={{ position: 'relative', minHeight: '280vh' }}>
+    <div ref={trackRef} className="tarius-ap-promise-track" style={{ position: 'relative', minHeight: '280vh' }}>
       <div
         className="tarius-ap-promise-sticky"
         style={{
@@ -1147,6 +1199,12 @@ export default function AboutPage() {
             transform: scale(1) !important;
           }
         }
+        @media (min-width: 900px) and (max-width: 1440px) {
+          html body .tarius-ap-what-desc {
+            font-size: 22px !important;
+            line-height: 1.5 !important;
+          }
+        }
       `}</style>
 
       <Navbar activeTab="About us" />
@@ -1265,6 +1323,7 @@ export default function AboutPage() {
                 From Equipment to Engineering Excellence
               </h2>
               <p
+                className="tarius-ap-what-desc"
                 style={{
                   margin: '16px auto 0',
                   maxWidth: 620,

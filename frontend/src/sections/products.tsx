@@ -366,9 +366,11 @@ export const Products: React.FC = () => {
                 contentVisible ? 'visible' : ''
               }`}
             >
-              Precision Equipment. Reliable
-              <br />
-              Solutions.
+              Precision Equipment.
+              <br className="tarius-products-mobile-br" />
+              {' '}Reliable
+              <br className="tarius-products-desktop-br" />
+              {' '}Solutions.
             </h2>
 
             <p
